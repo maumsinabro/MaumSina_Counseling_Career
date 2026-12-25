@@ -2462,6 +2462,7 @@
           <div class="sina-message" id="sinaLoginMessage"></div>
 
           <button class="sina-main-btn" id="sinaLoginBtn" type="submit">LOG IN</button>
+          <a class="sina-sub-btn" id="sinaPreviousScreenBtn" href="Job_information.html" style="display:block;text-align:center;text-decoration:none;margin-top:7px">‹ 이전화면</a>
 
           <div class="sina-sub-actions">
             <button type="button" class="sina-sub-btn" id="sinaNewUserBtn">신규 사용자</button>
@@ -5891,7 +5892,7 @@ draw();footer();if(was)refresh();new ResizeObserver(()=>{let d=$('w24Donut'),p=d
 .work24-pane.w24-jobs #w24DetailTitle{overflow-wrap:anywhere;min-width:0}
 .work24-pane.w24-jobs #w24Close{flex-shrink:0}
 </style>
-<style id="pcarc-job-connection-v1">
+<style id="pcarc-job-connection-style-v3">
 #pcarcJobDialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#f2f5f9}
 #pcarcJobDialog::backdrop{background:#142a47}
 #pcarcJobFrame{display:block;width:100%;height:100%;border:0;background:#f2f5f9}
@@ -5899,24 +5900,30 @@ draw();footer();if(was)refresh();new ResizeObserver(()=>{let d=$('w24Donut'),p=d
 <dialog id="pcarcJobDialog" aria-label="PC-ARC 채용정보 조회"><iframe id="pcarcJobFrame" title="채용정보 조회" src="about:blank"></iframe></dialog>
 <script id="pcarc-job-connection-v1">
 (()=>{
-const app=document.getElementById("sinaAppView"), dialog=document.getElementById("pcarcJobDialog"),
-frame=document.getElementById("pcarcJobFrame"), button=document.querySelector('.work24-pane [data-service="jobs"]');
+const app=document.getElementById("sinaAppView"),dialog=document.getElementById("pcarcJobDialog"),
+frame=document.getElementById("pcarcJobFrame"),button=document.querySelector('.work24-pane [data-service="jobs"]');
 if(!app||!dialog||!frame||!button)return;
 const active=()=>app.classList.contains("is-authenticated");
+let fromJob=new URLSearchParams(location.search).get("from")==="job";
 function close(){if(dialog.open)dialog.close();frame.src="about:blank";if(active())button.focus()}
-button.addEventListener("click",()=>{
-  if(!active()||dialog.open)return;
-  const url=new URL("job_information.html",location.href);
-  const scope=document.getElementById("w24Region")?.value;
-  if(scope)url.searchParams.set("scope",scope);
-  frame.src=url.href;dialog.showModal();
-});
+function open(){
+ if(!active()||dialog.open)return;
+ const url=new URL("Job_information.html",location.href);
+ if(url.origin!==location.origin)return;
+ const scope=document.getElementById("w24Region")?.value;
+ if(scope)url.searchParams.set("scope",scope);
+ frame.src=url.href;dialog.showModal();
+}
+function returnToJob(){if(!fromJob||!active())return;fromJob=false;const u=new URL(location.href);u.searchParams.delete("from");history.replaceState(history.state,"",u.href);open()}
+button.addEventListener("click",open);
 dialog.addEventListener("cancel",e=>{e.preventDefault();close()});
 window.addEventListener("message",e=>{
- if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open)return;
+ if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open||!active())return;
  if(e.data?.type==="pcarc-job-close")close();
+ if(e.data?.type==="pcarc-job-member"){close();document.getElementById("memberRecordCardMenu")?.click()}
 });
-new MutationObserver(()=>{if(!active()&&dialog.open)close()}).observe(app,{attributes:true,attributeFilter:["class"]});
+new MutationObserver(()=>{if(!active()&&dialog.open)close();else returnToJob()}).observe(app,{attributes:true,attributeFilter:["class"]});
+returnToJob();
 })();
 </script>
 </body>
