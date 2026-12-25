@@ -4869,6 +4869,16 @@
     startOrResetIdleTimer();
   }
 
+  // 채용 화면 사용자 활동을 기존 10분 유휴 로그아웃에 반영.
+  window.addEventListener("message", (event) => {
+    const frame = document.getElementById("pcarcJobFrame");
+    if (event.origin === location.origin && frame?.contentWindow === event.source &&
+        document.getElementById("pcarcJobDialog")?.open &&
+        event.data?.type === "pcarc-job-activity") {
+      recordUserActivity({type:"mousemove"});
+    }
+  });
+
   // 사용자 활동으로 인정: 마우스 클릭/이동, 키보드, 터치, 스크롤
   ["mousedown", "mousemove", "keydown", "touchstart", "scroll"].forEach(eventName => {
     window.addEventListener(eventName, recordUserActivity, { passive: true });
@@ -5881,5 +5891,33 @@ draw();footer();if(was)refresh();new ResizeObserver(()=>{let d=$('w24Donut'),p=d
 .work24-pane.w24-jobs #w24DetailTitle{overflow-wrap:anywhere;min-width:0}
 .work24-pane.w24-jobs #w24Close{flex-shrink:0}
 </style>
+<style id="pcarc-job-connection-v1">
+#pcarcJobDialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#f2f5f9}
+#pcarcJobDialog::backdrop{background:#142a47}
+#pcarcJobFrame{display:block;width:100%;height:100%;border:0;background:#f2f5f9}
+</style>
+<dialog id="pcarcJobDialog" aria-label="PC-ARC 채용정보 조회"><iframe id="pcarcJobFrame" title="채용정보 조회" src="about:blank"></iframe></dialog>
+<script id="pcarc-job-connection-v1">
+(()=>{
+const app=document.getElementById("sinaAppView"), dialog=document.getElementById("pcarcJobDialog"),
+frame=document.getElementById("pcarcJobFrame"), button=document.querySelector('.work24-pane [data-service="jobs"]');
+if(!app||!dialog||!frame||!button)return;
+const active=()=>app.classList.contains("is-authenticated");
+function close(){if(dialog.open)dialog.close();frame.src="about:blank";if(active())button.focus()}
+button.addEventListener("click",()=>{
+  if(!active()||dialog.open)return;
+  const url=new URL("job_information.html",location.href);
+  const scope=document.getElementById("w24Region")?.value;
+  if(scope)url.searchParams.set("scope",scope);
+  frame.src=url.href;dialog.showModal();
+});
+dialog.addEventListener("cancel",e=>{e.preventDefault();close()});
+window.addEventListener("message",e=>{
+ if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open)return;
+ if(e.data?.type==="pcarc-job-close")close();
+});
+new MutationObserver(()=>{if(!active()&&dialog.open)close()}).observe(app,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
 </body>
 </html>
