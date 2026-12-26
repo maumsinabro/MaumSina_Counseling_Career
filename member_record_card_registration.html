@@ -192,7 +192,7 @@
       text-align:center;
       white-space:nowrap;
     }
-    input[type="text"],
+    #jobs input[type="number"], input[type="text"],
     input[type="tel"],
     input[type="email"],
     input[type="date"],
@@ -498,16 +498,18 @@
   <span>채용정보 · Job Information 등록</span>
   <input type="checkbox" id="publishJob" aria-controls="jobFields">
 </label>
+<div id="jobStatus" role="status"></div>
+<select hidden id="jobList" aria-label="저장된 채용공고" style="width:100%;margin:6px 0"></select>
 <div id="jobFields" hidden>
 
 <table>
-<tr><th>채용직무</th><td colspan="3"><input aria-label="채용직무" type="text" name="job_title" maxlength="150"></td></tr>
-<tr><th>근무지역</th><td><input aria-label="근무지역" type="text" name="job_region" placeholder="경남 창원시 성산구"></td>
+<tr><th>채용직무</th><td><input aria-label="채용직무" type="text" name="job_title" maxlength="150" placeholder="예) 생산직 모집"></td><th>채용인원(명)</th><td><input type="number" min="1" step="1" name="job_recruit_count" aria-label="채용인원" placeholder="예) 2"></td></tr>
+<tr><th>근무지역</th><td><input aria-label="근무지역" type="text" name="job_region" placeholder="예) 경남 창원시 성산구"></td>
 <th>산업</th><td><input aria-label="산업" type="text" name="job_industry_name"></td></tr>
 <tr><th>고용형태</th><td><select aria-label="고용형태" name="job_employment_type_code"><option value="">선택</option><option value="10">기간 정함 없음</option><option value="11">기간 정함 없음(시간제)</option><option value="20">기간제</option><option value="21">기간제(시간제)</option></select></td>
-<th>급여</th><td><input aria-label="급여" type="text" name="job_salary_text" placeholder="시급 10,700원"></td></tr>
-<tr><th>경력</th><td><input aria-label="경력" type="text" name="job_career" placeholder="관계없음"></td>
-<th>학력</th><td><input aria-label="학력" type="text" name="job_min_education" placeholder="학력무관"></td></tr>
+<th>급여</th><td><input aria-label="급여" type="text" name="job_salary_text" placeholder="예) 시급 10,700원"></td></tr>
+<tr><th>경력</th><td><input aria-label="경력" type="text" name="job_career" placeholder="예) 관계없음"></td>
+<th>학력</th><td><input aria-label="학력" type="text" name="job_min_education" placeholder="예) 학력무관"></td></tr>
 <tr><th>공고 등록일</th><td><input aria-label="공고 등록일" type="date" name="job_registered_date"></td>
 <th>마감일</th><td><input aria-label="마감일" type="date" name="job_close_date"><label><input type="checkbox" id="untilHire"> 채용시까지</label></td></tr>
 </table></div></div>
@@ -761,7 +763,49 @@
       fields=document.getElementById('jobFields'), until=document.getElementById('untilHire'),
       end=fields.querySelector('[name=job_close_date]');
     const todayKorea=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
+    const list=document.getElementById('jobList'), statusLine=document.getElementById('jobStatus');
+    let jobRows=[], generation=0, originalJob='';
+    const snapshot=()=>JSON.stringify([...fields.querySelectorAll('[name]')].map(el=>el.disabled?null:el.value));
+    function displayJob(){
+      const row=jobRows.find(r=>r.id===list.value);
+      publish.checked=true;
+      until.checked=end.disabled=!!row&&!row.close_date;
+      for(const el of fields.querySelectorAll('[name]')) el.value=row?.[el.name.slice(4)]??'';
+      fields.hidden=false;
+      if(!row) publish.onchange();
+      refreshDateBlankStates();
+      originalJob=row?snapshot():'';
+      statusLine.textContent=row?'저장된 공고 · 수정하려면 상단 수정 버튼을 누르세요.':'새 공고 작성';
+    }
+    list.onchange=displayJob;
+    async function loadJobs(id,preferred){
+      const ticket=++generation;
+      publish.disabled=true;
+      list.hidden=true;
+      statusLine.textContent='채용공고 조회 중…';
+      try{
+        const {data,error}=await db.rpc('ppp_member_jobs',{p_partner:id});
+        if(ticket!==generation)return;
+        if(error||!Array.isArray(data))throw Error();
+        jobRows=data;
+        list.replaceChildren();
+        for(const row of data) list.add(new Option([row.registered_date,row.title,row.recruit_count?row.recruit_count+'명':'인원 미입력'].join(' · '),row.id));
+        list.add(new Option('＋ 새 공고 작성',''));
+        if(!data.length){statusLine.textContent='직접 등록한 공고가 없습니다.';return;}
+        list.hidden=false;
+        list.value=data.find(r=>r.id===preferred)?.id||data[0].id;
+        displayJob();
+      }catch{
+        if(ticket===generation)statusLine.textContent='공고를 불러오지 못했습니다. 회원을 다시 조회해 주세요.';
+      }finally{if(ticket===generation)publish.disabled=false;}
+    }
     function resetJob(){
+      generation++;
+      publish.disabled=false;
+      list.replaceChildren();
+      list.hidden=true;
+      originalJob=statusLine.textContent='';
+      jobRows=[];
       fields.hidden=true;
       publish.checked=until.checked=end.disabled=false;
       fields.querySelectorAll('[name]').forEach(x=>x.value='');
@@ -769,7 +813,7 @@
     until.onchange=()=>{end.disabled=until.checked;if(until.checked) setValue('job_close_date','');};
     publish.onchange=()=>{
       fields.hidden=!publish.checked;
-      if(publish.checked){
+      if(publish.checked && !list.value){
         if(!valueOf('job_registered_date')) setValue('job_registered_date',todayKorea());
         if(!valueOf('job_industry_name')) setValue('job_industry_name',valueOf('business_type'));
         refreshDateBlankStates();
@@ -778,18 +822,24 @@
     async function writePartner(payload,id){
       if(selectedMemberType()!=='company'||!publish.checked)
         return securePppRequest(id?'update':'insert',id?{id,payload}:{payload});
-      const job={};
+      if(originalJob && snapshot()===originalJob && valueOf('job_recruit_count'))
+        return securePppRequest('update',{id,payload});
+      const job={id:list.value||null};
       for(const el of fields.querySelectorAll('[name]')){
         const key=el.name.slice(4);
         job[key]=el.disabled?null:el.value.trim();
         if(job[key]===''){el.focus();throw Error(el.getAttribute('aria-label')+' 항목을 입력하세요.');}
       }
+      if(!/^[1-9][0-9]*$/.test(job.recruit_count)||Number(job.recruit_count)>2147483647){
+        fields.querySelector('[name=job_recruit_count]').focus();
+        throw Error('채용인원은 1명 이상의 정수로 입력하세요.');
+      }
       if(!/^(부산|경남|경상남도)[^ ]* [^ ]+/.test(job.region)) throw Error('근무지역 예시: 경남 창원시 성산구 또는 부산 해운대구');
-      if(job.registered_date>todayKorea()||job.close_date && job.close_date<todayKorea()) throw Error('등록일은 오늘까지, 마감일은 오늘 이후로 설정하세요.');
+      if(job.registered_date>todayKorea()||job.close_date && job.close_date<(job.id?job.registered_date:todayKorea())) throw Error('등록일은 오늘까지, 마감일은 오늘 이후로 설정하세요.');
       const {data,error}=await db.rpc('register_ppp_job',{p_id:id,p_payload:payload,p_job:job});
       if(error) throw Error(error.code==='23505'?'기업 또는 동일 공고가 이미 등록되어 있습니다.':error.message);
       if(!data?.id) throw Error('등록 결과를 확인해 주세요.');
-      resetJob();
+      await loadJobs(data.id,data.job_id);
       return {...data,jobSaved:true};
     }
     function showPanel(type){
@@ -1049,6 +1099,7 @@
       setValue('company_note', row.request_note);
       setValue('company_join_date', row.join_date);
       setServices('company_service', row.field);
+      if(radioValue==='company') loadJobs(row.id);
       closeLookupModal();
       if(!options.silent) alert('회원 정보를 조회했습니다. 수정하려면 수정 버튼을 눌러 주세요.');
     }
