@@ -404,7 +404,10 @@
       .page.type-foreigner #foreignerForm .service-box{min-height:40px!important;gap:8px 14px!important}
       .page-footer{left:4mm!important;right:4mm!important;bottom:5mm!important}
     }
-  </style>
+  #jobs{padding-top:24px}
+#jobs .job-toggle{display:flex;width:fit-content;align-items:center;gap:10px;white-space:nowrap;cursor:pointer;margin-top:0}
+#publishJob{width:17px;height:17px;margin:0;accent-color:var(--primary);cursor:pointer}
+</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
 </head>
 <body>
@@ -490,6 +493,24 @@
             <td colspan="3"><input type="date" name="company_join_date"></td>
           </tr>
         </table>
+<div id="jobs" hidden>
+<label class="section-title job-toggle" for="publishJob">
+  <span>채용정보 · Job Information 등록</span>
+  <input type="checkbox" id="publishJob" aria-controls="jobFields">
+</label>
+<div id="jobFields" hidden>
+
+<table>
+<tr><th>채용직무</th><td colspan="3"><input aria-label="채용직무" type="text" name="job_title" maxlength="150"></td></tr>
+<tr><th>근무지역</th><td><input aria-label="근무지역" type="text" name="job_region" placeholder="경남 창원시 성산구"></td>
+<th>산업</th><td><input aria-label="산업" type="text" name="job_industry_name"></td></tr>
+<tr><th>고용형태</th><td><select aria-label="고용형태" name="job_employment_type_code"><option value="">선택</option><option value="10">기간 정함 없음</option><option value="11">기간 정함 없음(시간제)</option><option value="20">기간제</option><option value="21">기간제(시간제)</option></select></td>
+<th>급여</th><td><input aria-label="급여" type="text" name="job_salary_text" placeholder="시급 10,700원"></td></tr>
+<tr><th>경력</th><td><input aria-label="경력" type="text" name="job_career" placeholder="관계없음"></td>
+<th>학력</th><td><input aria-label="학력" type="text" name="job_min_education" placeholder="학력무관"></td></tr>
+<tr><th>공고 등록일</th><td><input aria-label="공고 등록일" type="date" name="job_registered_date"></td>
+<th>마감일</th><td><input aria-label="마감일" type="date" name="job_close_date"><label><input type="checkbox" id="untilHire"> 채용시까지</label></td></tr>
+</table></div></div>
       </section>
 
       <!-- 내국인 -->
@@ -736,7 +757,44 @@
     const securePppRequest = (action, params = {}) => secureRequest('secure-ppp-partner', action, params);
     const secureIndividualRequest = (action, params = {}) => secureRequest('secure-individual-member', action, params);
 
+    const jobs=document.getElementById('jobs'), publish=document.getElementById('publishJob'),
+      fields=document.getElementById('jobFields'), until=document.getElementById('untilHire'),
+      end=fields.querySelector('[name=job_close_date]');
+    const todayKorea=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
+    function resetJob(){
+      fields.hidden=true;
+      publish.checked=until.checked=end.disabled=false;
+      fields.querySelectorAll('[name]').forEach(x=>x.value='');
+    }
+    until.onchange=()=>{end.disabled=until.checked;if(until.checked) setValue('job_close_date','');};
+    publish.onchange=()=>{
+      fields.hidden=!publish.checked;
+      if(publish.checked){
+        if(!valueOf('job_registered_date')) setValue('job_registered_date',todayKorea());
+        if(!valueOf('job_industry_name')) setValue('job_industry_name',valueOf('business_type'));
+        refreshDateBlankStates();
+      }
+    };
+    async function writePartner(payload,id){
+      if(selectedMemberType()!=='company'||!publish.checked)
+        return securePppRequest(id?'update':'insert',id?{id,payload}:{payload});
+      const job={};
+      for(const el of fields.querySelectorAll('[name]')){
+        const key=el.name.slice(4);
+        job[key]=el.disabled?null:el.value.trim();
+        if(job[key]===''){el.focus();throw Error(el.getAttribute('aria-label')+' 항목을 입력하세요.');}
+      }
+      if(!/^(부산|경남|경상남도)[^ ]* [^ ]+/.test(job.region)) throw Error('근무지역 예시: 경남 창원시 성산구 또는 부산 해운대구');
+      if(job.registered_date>todayKorea()||job.close_date && job.close_date<todayKorea()) throw Error('등록일은 오늘까지, 마감일은 오늘 이후로 설정하세요.');
+      const {data,error}=await db.rpc('register_ppp_job',{p_id:id,p_payload:payload,p_job:job});
+      if(error) throw Error(error.code==='23505'?'기업 또는 동일 공고가 이미 등록되어 있습니다.':error.message);
+      if(!data?.id) throw Error('등록 결과를 확인해 주세요.');
+      resetJob();
+      return {...data,jobSaved:true};
+    }
     function showPanel(type){
+      jobs.hidden=type!=='company';
+      if(jobs.hidden) resetJob();
       panels.forEach(panel => {
         const types = String(panel.dataset.types || '').split(/\s+/).filter(Boolean);
         panel.classList.toggle('active', types.includes(type));
@@ -816,6 +874,7 @@
     }
 
     function clearAllEntryFields(){
+      resetJob(); jobs.hidden=true;
       membershipForm.reset();
 
       membershipForm.querySelectorAll(
@@ -971,6 +1030,7 @@
     }
 
     function loadMembershipRow(row, options = {}){
+      resetJob();
       const radioValue = row.partner_type === '기관' ? 'institution' : 'company';
       const radio = document.querySelector(`input[name="memberType"][value="${radioValue}"]`);
       if(radio){ radio.checked = true; showPanel(radioValue); }
@@ -1078,15 +1138,15 @@
       if(currentRecordId){
         if(currentRecordKind !== 'partner') throw new Error('현재 조회된 회원 유형과 저장 유형이 일치하지 않습니다.');
         if(!editMode) throw new Error('조회한 회원을 수정하려면 수정 버튼을 먼저 눌러 주세요.');
-        const data = await securePppRequest('update', { id:currentRecordId, payload });
+        const data = await writePartner(payload,currentRecordId);
         currentRecordId = data.id;
         editMode = false;
-        return '회원 정보가 수정 저장되었습니다.';
+        return data.jobSaved?'회원정보와 Job Information 공고를 저장했습니다.':'회원 정보가 수정 저장되었습니다.';
       }
-      const data = await securePppRequest('insert', { payload });
+      const data = await writePartner(payload,null);
       currentRecordId = data.id;
       currentRecordKind = 'partner';
-      return '회원 가입 등록이 저장되었습니다.';
+      return data.jobSaved?'회원정보와 Job Information 공고를 저장했습니다.':'회원 가입 등록이 저장되었습니다.';
     }
 
     function buildIndividualPayload(type){
