@@ -404,152 +404,9 @@
       .page.type-foreigner #foreignerForm .service-box{min-height:40px!important;gap:8px 14px!important}
       .page-footer{left:4mm!important;right:4mm!important;bottom:5mm!important}
     }
-
-
-  /* v4: 기업체 선택 즉시 회원정보 하단에 표 표시. JS와 무관하게 표 머리글 표시. */
-  .ppp-jobs-btn{background:#163e72;min-width:90px}
-  .build-version{display:inline-block;margin-left:5px;color:#315b80;font-weight:700}
-  #pppJobsOverlay{display:none;margin-top:9px}
-  #membershipForm:has(input[name="memberType"][value="company"]:checked) #companyForm{display:block}
-  #membershipForm:has(input[name="memberType"][value="company"]:checked) #pppJobsOverlay:not([hidden]){display:block}
-  #pppJobsOverlay[data-visible="true"]:not([hidden]){display:block}
-  #pppJobsOverlay[hidden],.ppp-job-detail[hidden]{display:none!important}
-  #pppJobsStage{position:relative;width:100%;display:block;color:#132744;background:#fff}
-  .ppp-jobs-head,.ppp-jobs-filters,.ppp-jobs-pager{display:flex;align-items:center}
-  .ppp-jobs-head{justify-content:space-between;gap:5px;margin-bottom:4px;min-height:23px}
-  .ppp-jobs-head h2{font-size:16px;color:#0d2852;font-weight:850;letter-spacing:-.45px;white-space:nowrap;margin:0}
-  .ppp-jobs-scope{display:inline-block;background:#d6ebf8;color:#163e72;border:1px solid #88b5d7;border-radius:3px;padding:0 4px;font-size:11px;margin-left:4px;vertical-align:middle}
-  .ppp-jobs-stage button{border:1px solid #8ba6bf;background:white;color:#163e72;border-radius:3px;padding:2px 6px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:19px;line-height:1.1}
-  .ppp-jobs-stage button:focus-visible{outline:2px solid #3098d0;outline-offset:1px}
-  .ppp-jobs-stage button:disabled{opacity:.55;cursor:default}
-  .ppp-jobs-stage .ppp-primary{background:#163e72;color:white;border-color:#163e72}
-  .ppp-jobs-filters{gap:5px;margin-bottom:4px;min-height:22px}
-  .ppp-jobs-filters label{font-size:10.5px;font-weight:700;white-space:nowrap}
-  .ppp-jobs-filters input,.ppp-jobs-filters select{font:inherit;font-size:10.5px;background:#fff;color:#132744;border:1px solid #a6b9c9;border-radius:3px;height:21px;padding:1px 4px;min-height:0}
-  .ppp-jobs-filters input{width:170px}
-  .ppp-jobs-filters select{width:95px}
-  #pppJobsAccess{font-size:10px!important;white-space:nowrap}
-  .ppp-jobs-tablebox{position:relative}
-  .ppp-jobs-stage table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px;line-height:1.05}
-  .ppp-jobs-stage th,.ppp-jobs-stage td{border:1px solid #8393a3;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ppp-jobs-stage th{text-align:center;height:22px;background:#c4e2f6;color:#122e52;font-size:10.5px;font-weight:800}
-  .ppp-jobs-stage tbody tr{height:19px;background:#fff}
-  .ppp-jobs-stage tbody tr.ppp-alt{background:#e3f2fa}
-  .ppp-jobs-stage td{text-align:center;vertical-align:middle;color:#17283e}
-  .ppp-jobs-stage .ppp-company,.ppp-jobs-stage .ppp-title{text-align:left;font-weight:800}
-  .ppp-jobs-stage .ppp-title{color:#0d2852}
-  .ppp-jobs-stage .ppp-sub td{text-align:left;font-weight:600}
-  .ppp-jobs-stage .ppp-sub .ppp-status{text-align:center;padding:0 2px}
-  .ppp-jobs-stage .ppp-status button{font-size:10px;padding:1px 5px;min-width:45px;min-height:16px;height:16px}
-  .ppp-jobs-stage .ppp-status button+button{margin-left:4px}
-  .ppp-jobs-stage .ppp-status button.ppp-selected{opacity:1;background:#163e72;color:white;border-color:#163e72}
-  .ppp-jobs-stage .ppp-status button.ppp-selected.ppp-done{background:#496a53;border-color:#496a53}
-  .ppp-jobs-stage .ppp-detail-btn{font-size:10px;padding:1px 3px;min-height:16px;color:#075da9;text-decoration:underline;border:0}
-  #pppJobsMessage{font-size:11px;text-align:center;border:1px solid #a8bdcc;border-top:0;color:#536a81;background:#fff;padding:14px;min-height:42px}
-  #pppJobsMessage[hidden]{display:none}
-  .ppp-jobs-pager{justify-content:space-between;border-top:1px solid #bed0de;padding-top:3px;margin-top:3px;font-size:10.5px;gap:4px;white-space:nowrap}
-  .ppp-jobs-pages{display:flex;align-items:center;gap:6px}
-  #pppJobsNotice{max-width:242px;overflow:hidden;text-overflow:ellipsis}
-  .ppp-job-detail{position:fixed;inset:0;background:#13274466;display:grid;place-items:center;z-index:30;padding:12px}
-  .ppp-job-detail-inner{background:white;border:1px solid #a7b8c9;border-radius:5px;width:410px;padding:10px;box-shadow:0 6px 24px #0003}
-  .ppp-job-detail-inner h3{font-size:14px;color:#163e72;margin:0 0 5px}
-  .ppp-job-detail-inner dl{display:grid;grid-template-columns:80px 1fr;gap:0;border-top:1px solid #b6cadb}
-  .ppp-job-detail-inner dt,.ppp-job-detail-inner dd{padding:3px 5px;border-bottom:1px solid #b6cadb;font-size:11px;overflow-wrap:anywhere}
-  .ppp-job-detail-inner dt{font-weight:700;background:#e8f3fa}
-  .ppp-job-detail-inner dd{margin:0}
-  .ppp-job-detail-inner button{display:block;margin:6px 0 0 auto}
-  .ppp-placeholder td{padding:9px 4px!important;color:#536a81}
-  @media print{
-    .ppp-jobs-btn,.ppp-jobs-filters,.ppp-jobs-pager,.ppp-jobs-head button,.ppp-job-detail{display:none!important}
-    .ppp-jobs-stage tbody tr{height:18px!important}
-    .ppp-jobs-stage th,.ppp-jobs-stage td{padding:1px 3px!important}
-  }
-    /* v3 기업체 채용공고 등록: 회원등록 A4 세로 폼 내부에 독립 영역 */
-    #companyJobRegistration[hidden]{display:none!important}
-    #companyJobRegistration{margin-top:12px}
-    #companyJobRegistration .job-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 5px}
-    #companyJobRegistration .job-head .section-title{margin:0;white-space:nowrap}
-    #companyJobRegistration .job-actions{display:flex;gap:5px;align-items:center}
-    #companyJobRegistration .job-action{font:inherit;font-size:11.5px;font-weight:700;padding:4px 8px;color:#173b64;border:1px solid #8babc0;background:#fff;border-radius:3px;cursor:pointer;white-space:nowrap}
-    #companyJobRegistration .job-action.primary{background:#163e72;border-color:#163e72;color:#fff}
-    #companyJobRegistration .job-action:disabled{opacity:.5;cursor:default}
-    #companyJobRegistration .job-history{display:flex;gap:7px;align-items:center;background:#eef4f8;border:1px solid #b8c9d5;padding:4px 6px;margin-bottom:5px}
-    #companyJobRegistration .job-history label{font-weight:700;white-space:nowrap}
-    #companyJobRegistration .job-history select{flex:1;min-width:0;min-height:27px}
-    #companyJobRegistration table{table-layout:fixed}
-    #companyJobRegistration td{padding:4px 6px}
-    #companyJobRegistration input,#companyJobRegistration select{min-height:28px;font:inherit;background:#fff9d9}
-    #companyJobRegistration input[type=number]{width:100%;border:1px solid #c7c7c7;border-radius:2px;padding:3px 6px}
-    #companyJobRegistration .job-hint{font-size:11px;color:#4c6275;margin-top:5px;min-height:15px}
-    @media screen{
-      html,body{width:100%;height:100%;overflow:hidden}
-      body{padding:0}
-      .page,.page.type-foreigner{position:absolute;left:50%;top:50%;width:210mm;min-height:297mm;height:297mm;max-height:297mm;margin:0;padding:10mm;transform-origin:center}
-      .page.type-foreigner{padding:12mm 12mm 18mm}
-      .top-actions{position:absolute;top:6mm;right:10mm;gap:5px;flex-wrap:nowrap}
-      .doc-header{padding-top:8mm}
-      .type-box{justify-content:center;gap:22px}
-      .page table{display:table;width:100%!important;border-collapse:collapse}
-      .page tbody{display:table-row-group;width:auto!important}
-      .page tr{display:table-row;width:auto!important;border:0;margin:0}
-      .page td{display:table-cell;width:auto!important;border:1px solid var(--line)}
-      .page td.label{width:31mm!important;text-align:center}
-      .ppp-jobs-stage table{display:table;width:100%!important}
-      .ppp-jobs-stage tbody{display:table-row-group;width:auto!important}
-      .ppp-jobs-stage tr{display:table-row;width:auto!important;margin:0}
-      .ppp-jobs-stage td{display:table-cell;width:auto!important;border:1px solid #8393a3}
-    }
-    @media screen{
-      .page .ppp-jobs-stage td{padding:1px 3px!important;border:1px solid #8393a3!important}
-      .page .ppp-jobs-stage .ppp-status{padding:0 2px!important}
-      .page .ppp-jobs-stage .ppp-detail-btn{min-height:16px}
-    }
-    @media print{.page{transform:none!important}#companyJobRegistration .job-actions,#companyJobRegistration .job-history,#companyJobRegistration .job-hint{display:none!important}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
-<style>@media screen{
- html,body{height:auto;overflow:visible;font-size:14px}
- #pageShell{position:relative;inset:auto;width:min(984px,100%);height:auto;min-height:0;max-height:none;margin:0 auto;padding:0 clamp(14px,2vw,28px) 26px;overflow:visible}
- .top-actions{position:sticky;top:0;right:auto;z-index:12;background:white;padding:10px 0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;border-bottom:1px solid #dce3e7}
- .top-actions .action-btn{font-size:14px;min-width:74px;min-height:34px;padding:6px 11px}
- #pageShell .doc-header{padding-top:12px;margin-bottom:12px}
- .brand,.subtitle{font-size:12px}h1{font-size:24px;margin:5px auto}
- #pageShell .type-box{gap:14px 24px;min-height:44px;flex-wrap:wrap}
- .type-box strong,.type-box label,.service-box label{font-size:14px}
- #pageShell .section-title{font-size:16px;margin:16px 0 7px}
- #pageShell .form-panel td{font-size:14px;padding:5px 8px}
- #pageShell .form-panel :is(input:not([type=checkbox],[type=radio]),select,textarea){font-size:14px;min-height:33px;scroll-margin-top:90px}
- #pageShell .form-panel textarea{min-height:56px}
- #pageShell .form-panel .label{width:16%!important}
- #pageShell .page-footer{position:static;margin-top:24px;font-size:14px;padding-top:18px}
- #companyJobRegistration .job-head{margin:18px 0 8px;flex-wrap:wrap}
- #companyJobRegistration #companyJobTitle{margin:0;white-space:normal}
- #companyJobRegistration .job-actions{flex-wrap:wrap}
- #companyJobRegistration .job-action,#companyJobHint.job-hint{font-size:13px;padding:6px 9px}
- #pageShell #jobGrid{max-height:none;overflow:auto}
- #jobGrid table{min-width:865px}
- #pageShell #jobGrid :is(td,th){font-size:14px;padding:4px}
- #pageShell #companyJobRegistration #jobGrid :is(input,select){font-size:13px;min-height:32px;padding:3px}
- #pageShell #jobGrid small,#pageShell #jobGrid button{font-size:12px;margin:2px}
- #pppJobsStage{overflow:auto}
- #pppJobsStage table{min-width:950px}
-}
-@media screen and (max-width:800px){
- .top-actions{position:static;display:grid;grid-template-columns:repeat(4,1fr)}
- .top-actions .action-btn{min-width:0;padding:6px 2px;font-size:14px;white-space:normal}
- #pageShell .form-panel>table,#pageShell .form-panel>table>tbody{display:block;width:100%}
- #pageShell .form-panel>table>tbody>tr{display:grid;grid-template-columns:minmax(100px,29%) minmax(0,1fr);width:100%!important}
- #pageShell .form-panel>table>tbody>tr>td{display:flex;align-items:center;width:100%!important;min-width:0;padding:6px;font-size:14px}
- #pageShell .form-panel>table>tbody>tr>td.label{justify-content:center;width:100%!important}
- #pageShell .type-box{gap:12px;justify-content:center}
- #pageShell .type-box strong{width:100%;text-align:center}
- #pageShell .type-box label{font-size:14px}
- #pageShell .brand{text-align:center}
- #pageShell .service-box{flex-wrap:wrap}
- #companyJobRegistration .job-action{font-size:13px;padding:8px 5px}
- #jobGrid tr>*:first-child{position:sticky;left:0;background:#eef2f6;z-index:2}
-}
-</style></head>
+</head>
 <body>
   <main class="page type-company" id="pageShell">
     <div class="top-actions">
@@ -560,11 +417,10 @@
       <button type="button" class="action-btn save-btn" id="saveBtn">저장</button>
       <button type="button" class="action-btn delete-btn" id="deleteBtn">삭제</button>
       <button type="button" class="action-btn pdf-btn" id="pdfBtn">PDF 저장</button>
-      <button type="button" class="action-btn ppp-jobs-btn" id="pppJobsOpen">채용공고 관리</button>
     </div>
 
     <div class="doc-header">
-      <div class="brand">마음:시나브로심리상담연구소 <span class="build-version" title="파일 버전">v4</span></div>
+      <div class="brand">마음:시나브로심리상담연구소</div>
       <h1>회원 가입 등록</h1>
       <div class="subtitle">Membership Registration</div>
     </div>
@@ -634,55 +490,6 @@
             <td colspan="3"><input type="date" name="company_join_date"></td>
           </tr>
         </table>
-
-  <section class="ppp-jobs-overlay" id="pppJobsOverlay" aria-labelledby="pppJobsTitle">
-    <section class="ppp-jobs-stage" id="pppJobsStage">
-      <div class="ppp-jobs-head"><h2 id="pppJobsTitle">PPP Partner 우수회원 기업 채용 공고 <span id="pppJobsScopeLabel" class="ppp-jobs-scope">창원시</span></h2><button type="button" id="pppJobsClose" class="ppp-primary">공고 등록·수정</button></div>
-      <div class="ppp-jobs-filters" id="pppJobsFilters">
-        <label for="pppJobsScope">지역</label><select id="pppJobsScope"><option>창원시</option><option>부산·경남 전체</option><option>경남 전체</option><option>부산</option></select>
-        <label for="pppJobsKeyword">검색</label><input id="pppJobsKeyword" type="search" maxlength="100" placeholder="기업명 또는 채용직무">
-        <button type="button" id="pppJobsSearch" class="ppp-primary">검색</button><button type="button" id="pppJobsReset">초기화</button>
-        <span id="pppJobsAccess" style="margin-left:auto;color:#536a81;font-size:13px"></span>
-      </div>
-      <div class="ppp-jobs-tablebox"><table aria-label="PPP 우수회원 기업 채용공고"><colgroup><col style="width:5%"><col style="width:13%"><col style="width:20%"><col style="width:14%"><col style="width:11%"><col style="width:13%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>
-        <thead><tr><th>No.</th><th>기업명</th><th>채용직무</th><th>근무지역</th><th>고용형태</th><th>급여</th><th>등록일</th><th>마감일</th><th>상세</th></tr></thead><tbody id="pppJobsRows"><tr class="ppp-placeholder"><td colspan="9">공고 데이터 조회 대기</td></tr></tbody>
-      </table><div id="pppJobsMessage" role="status" hidden>조회 중…</div></div>
-      <div class="ppp-jobs-pager"><span id="pppJobsRange">—</span><div class="ppp-jobs-pages"><button type="button" id="pppJobsPrev" disabled>이전</button><span id="pppJobsPage">—</span><button type="button" id="pppJobsNext" disabled>다음</button></div><span id="pppJobsNotice" role="status">완료 공고는 채용정보 화면에서 제외</span></div>
-      <div class="ppp-job-detail" id="pppJobDetail" role="dialog" aria-modal="true" aria-label="채용공고 상세정보" hidden><div class="ppp-job-detail-inner"><h3>채용공고 상세정보</h3><dl id="pppJobDetailFields"></dl><button type="button" id="pppJobDetailClose">닫기</button></div></div>
-    </section>
-  </section>
-
-        <section id="companyJobRegistration" hidden aria-labelledby="companyJobTitle">
-          <div class="job-head">
-            <div class="section-title" id="companyJobTitle">PPP Partner 기업체 회원 채용 공고 등록</div>
-            <div class="job-actions">
-              <button type="button" class="job-action" id="companyJobBack">공고 목록</button>
-              <button type="button" class="job-action" id="companyJobNew">추가등록</button>
-              <button type="button" class="job-action" id="companyJobRefresh">공고 조회</button>
-              <button type="button" class="job-action primary" id="companyJobSave">공고 저장</button>
-            </div>
-          </div>
-          <div class="job-history">
-            <label for="companyJobPicker">기존 등록 공고</label>
-            <select id="companyJobPicker" aria-label="기존 등록 공고"><option value="">신규 공고</option></select>
-          </div>
-<style>
-#companyJobRegistration .job-history{display:none}
-#jobGrid{max-height:330px;overflow:auto}
-#jobGrid th,#jobGrid td{border:1px solid #aaa;padding:3px;font-size:11px;text-align:center;overflow-wrap:anywhere}
-#jobGrid th{background:#e9edef;position:sticky;top:0;z-index:1}
-#companyJobRegistration #jobGrid :is(select,input){width:100%;min-width:0;font-size:11px;padding:1px;min-height:24px}
-#jobGrid small{display:block;color:#43566b;font-size:10px}
-#jobGrid button{color:#154d78;background:white;border:1px solid #aac;cursor:pointer;border-radius:3px;font-size:10px}
-#jobGrid [hidden]{display:none!important}
-@media print{#jobGrid{max-height:none;overflow:visible}#jobGrid button{display:none}}
-</style>
-<div id="jobGrid"><table aria-label="기업체 채용공고 등록"><colgroup><col style="width:7%"><col style="width:16%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:26%"></colgroup>
-<thead><tr><th>번호</th><th>근무지역</th><th>고용형태</th><th>급여</th><th>채용인원</th><th>직무채용</th></tr></thead>
-<tbody id="jobEdit"><tr><td rowspan="2" id="jobNum"></td><td><input type="text" name="ppp_job_region" maxlength="100" placeholder="경남 창원시 성산구" aria-label="근무지역"></td><td><select name="ppp_job_employment" aria-label="고용형태"><option value=""></option><option value="10">정규직 등</option><option value="11">정규직 등(시간제)</option><option value="20">계약직</option><option value="21">계약직(시간제)</option></select></td><td><input type="text" name="ppp_job_salary" maxlength="100" placeholder="월 300만원" aria-label="급여"></td><td><select id="qty" aria-label="채용인원"><option value="1">1명</option><option value="2">2명</option><option value="custom">직접입력</option></select><input type="number" name="ppp_job_count" min="1" max="100000" step="1" aria-label="채용인원 직접입력"></td><td><input type="text" name="ppp_job_title" maxlength="200" aria-label="채용직무"></td></tr>
-<tr><td><small>경력</small><input type="text" name="ppp_job_career" maxlength="100" placeholder="신입 / 경력 2년 / 관계없음" aria-label="경력"></td><td><small>학력</small><input type="text" name="ppp_job_education" maxlength="100" placeholder="무관 / 고졸 등" aria-label="학력"></td><td><small>등록일</small><input type="date" name="ppp_job_registered" aria-label="등록일"></td><td><small>마감일</small><input type="date" name="ppp_job_close" aria-label="마감일"></td><td><small>상태</small><select id="progress" aria-label="진행중/완료"><option value="open">진행중</option><option value="done">완료</option></select></td></tr></tbody></table></div>
-          <div id="companyJobHint" class="job-hint" role="status">기업체 회원정보와 채용공고를 입력한 뒤 저장하세요. 마감일을 비우면 채용시까지입니다.</div>
-        </section>
       </section>
 
       <!-- 내국인 -->
@@ -853,7 +660,6 @@
     </section>
   </div>
 
-
   <script>
   (() => {
     'use strict';
@@ -886,116 +692,6 @@
     let currentRecordId = null;
     let currentRecordKind = null; // partner | individual
     let editMode = false;
-    let pppListController=null;
-    let jobId=null,jobDirty=false,jobReadSeq=0,memberJobs=[],jobSaving=false,memberSaving=false,jobLoadedPartner=null,shownMemberType='',recordMemberType='';
-    const jobSection=document.getElementById('companyJobRegistration'),jobPicker=document.getElementById('companyJobPicker'),jobHint=document.getElementById('companyJobHint');
-    const jobNew=document.getElementById('companyJobNew'),jobRefresh=document.getElementById('companyJobRefresh'),jobSave=document.getElementById('companyJobSave');
-    const jobNames=['ppp_job_title','ppp_job_region','ppp_job_employment','ppp_job_salary','ppp_job_count','ppp_job_career','ppp_job_education','ppp_job_registered','ppp_job_close'];
-    const jobInput=name=>document.querySelector('[name="'+name+'"]');
-    const grid=document.querySelector('#jobGrid table'),editor=document.getElementById('jobEdit'),qty=document.getElementById('qty'),progress=document.getElementById('progress'),numberField=jobInput('ppp_job_count');
-    function paintGrid(){
-      const item=memberJobs.find(r=>r.id===jobId);
-      progress.value=item?.completed_at?'done':'open';
-      qty.value=numberField.value>2?'custom':numberField.value==='2'?'2':'1';
-      numberField.hidden=qty.value!=='custom';
-      if(numberField.hidden)numberField.value=qty.value;
-      grid.querySelectorAll('.summary').forEach(n=>n.remove());
-      const list=item?memberJobs:[null,...memberJobs];
-      list.forEach((r,i)=>{
-        if(!r||r===item){grid.append(editor);document.getElementById('jobNum').textContent=i+1;return}
-        const body=grid.createTBody();body.className='summary';
-        const a=body.insertRow(),b=body.insertRow(),n=a.insertCell();n.rowSpan=2;n.textContent=i+1;
-        const btn=document.createElement('button');btn.type='button';btn.textContent='수정';n.append(document.createElement('br'),btn);
-        btn.onclick=()=>{if(jobSaving||memberSaving||jobDirty&&!confirm('미저장 공고 변경을 취소할까요?'))return;fillJob(r)};
-        const type=Array.from(jobInput('ppp_job_employment').options).find(o=>o.value===r.employment_type_code)?.text;
-        for(const v of [r.region,type,r.salary_text,r.recruit_count+'명',r.title])a.insertCell().textContent=v||'—';
-        for(const v of [r.career,r.min_education,r.registered_date,r.close_date||'채용시까지',r.completed_at?'완료':'진행중'])b.insertCell().textContent=v||'—';
-      });
-    }
-    qty.onchange=()=>{numberField.hidden=qty.value!=='custom';numberField.value=numberField.hidden?qty.value:'';if(!numberField.hidden)numberField.focus();jobDirty=true};
-    progress.onchange=()=>{jobDirty=true};
-    function syncJobControls(){
-      const blocked=jobSaving||memberSaving;
-      progress.disabled=qty.disabled=blocked;jobNew.disabled=blocked;jobRefresh.disabled=blocked||!currentRecordId||currentRecordKind!=='partner';jobSave.disabled=blocked;jobPicker.disabled=blocked;
-      for(const name of jobNames)jobInput(name).disabled=blocked;
-      saveBtn.disabled=blocked;
-      for(const btn of [registerBtn,lookupBtn,editBtn,deleteBtn])btn.disabled=blocked;
-      for(const radio of typeRadios)radio.disabled=blocked;
-    }
-    function resetJobFields(){
-      for(const name of jobNames){jobInput(name).value='';updateDateBlankState(jobInput(name));}
-      jobId=null;jobDirty=false;jobPicker.value='';paintGrid();
-    }
-    function resetJobArea(){
-      jobReadSeq++;memberJobs=[];jobLoadedPartner=null;jobPicker.replaceChildren(new Option('신규 공고',''));resetJobFields();
-      jobHint.textContent='기업체 회원정보와 채용공고를 입력한 뒤 저장하세요. 마감일을 비우면 채용시까지입니다.';
-      syncJobControls();
-    }
-    function koreaToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
-    function currentJobPayload(){
-      const j={id:jobId,title:valueOf('ppp_job_title'),region:valueOf('ppp_job_region'),employment_type_code:valueOf('ppp_job_employment'),salary_text:valueOf('ppp_job_salary'),recruit_count:Number(valueOf('ppp_job_count')),career:valueOf('ppp_job_career'),min_education:valueOf('ppp_job_education'),registered_date:valueOf('ppp_job_registered'),close_date:valueOf('ppp_job_close')||null};
-      const required=[['채용직무',j.title],['근무지역',j.region],['고용형태',j.employment_type_code],['급여',j.salary_text],['경력',j.career],['학력',j.min_education],['등록일',j.registered_date]];
-      const missing=required.filter(([,v])=>!v).map(([k])=>k);
-      if(missing.length)throw new Error('채용공고 필수 입력값: '+missing.join(', '));
-      if(!/^(부산|경남|경상남도)[^ ]* [^ ]+/.test(j.region))throw new Error('근무지역은 경남 창원시 또는 부산 구·군 형식으로 입력하세요.');
-      if(!Number.isSafeInteger(j.recruit_count)||j.recruit_count<1||j.recruit_count>100000)throw new Error('채용인원은 1명 이상의 정수로 입력하세요.');
-      if(!['10','11','20','21'].includes(j.employment_type_code))throw new Error('고용형태를 선택하세요.');
-      if(j.registered_date>koreaToday()||(j.close_date&&(j.close_date<j.registered_date||(!jobId&&j.close_date<koreaToday()))))throw new Error('등록일과 마감일을 확인하세요.');
-      return j;
-    }
-    function fillJob(row){
-      resetJobFields();if(!row)return;
-      jobId=row.id;jobPicker.value=row.id;
-      const values=[row.title,row.region,row.employment_type_code,row.salary_text,row.recruit_count,row.career,row.min_education,row.registered_date,row.close_date];
-      jobNames.forEach((name,i)=>{jobInput(name).value=values[i]??'';updateDateBlankState(jobInput(name));});
-      paintGrid();jobDirty=false;jobHint.textContent=(row.registration_code||'등록 공고')+' · '+(row.completed_at?'완료':row.close_date&&row.close_date<koreaToday()?'마감':'진행중')+' · 내용을 수정 후 공고 저장';
-    }
-    async function readMemberJobs(selectId=null,{preserveDraft=false}={}){
-      const partner=currentRecordId,token=++jobReadSeq;
-      if(selectedMemberType()!=='company'||currentRecordKind!=='partner'||!partner){jobRefresh.disabled=true;return;}
-      // 조회 중 입력한 신규 공고는 덮어쓰지 않는다.
-      if(!preserveDraft){memberJobs=[];jobPicker.replaceChildren(new Option('신규 공고',''));resetJobFields();}
-      jobLoadedPartner=partner;jobHint.textContent='기업체 등록 공고 조회 중…';
-      try{
-        const {data,error}=await db.rpc('ppp_member_jobs',{p_partner:partner});
-        if(token!==jobReadSeq||currentRecordId!==partner||selectedMemberType()!=='company')return;
-        if(error)throw error;if(!Array.isArray(data))throw new Error('공고 조회 응답을 확인하세요.');
-        memberJobs=data.sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))||b.registration_no-a.registration_no);
-        jobPicker.replaceChildren(new Option('신규 공고',''));
-        for(const row of memberJobs){const state=row.completed_at?'완료':row.close_date&&row.close_date<koreaToday()?'마감':'진행중';jobPicker.add(new Option((row.registration_code||'')+' '+row.title+' · '+state,row.id));}
-        if(jobDirty){const keep=progress.value,custom=qty.value,val=numberField.value;paintGrid();progress.value=keep;qty.value=custom;numberField.hidden=custom!=='custom';numberField.value=val;jobPicker.value=jobId||'';jobHint.textContent='공고 입력 중 · 저장 후 조회할 수 있습니다.';return true;}
-        if(!selectId&&memberJobs.length)selectId=memberJobs[0].id; if(selectId){const row=memberJobs.find(x=>x.id===selectId);if(row){fillJob(row);return true;}if(preserveDraft)return false;}
-        jobHint.textContent=memberJobs.length?'등록 공고 '+memberJobs.length+'건 · 선택하여 수정하거나 신규 공고를 등록하세요.':'등록 공고가 없습니다. 신규 공고를 입력하세요.';return true;
-      }catch(err){if(token!==jobReadSeq)return;jobHint.textContent='공고 조회 실패: '+(err?.message||err);return false;}
-      finally{if(token===jobReadSeq)syncJobControls();}
-    }
-    async function saveJobWithMember(memberPayload=null){
-      if(selectedMemberType()!=='company')throw new Error('기업체 대표 회원 유형을 선택하세요.');
-      if(currentRecordId&&currentRecordKind!=='partner')throw new Error('기업체 회원을 조회하세요.');
-      const j=currentJobPayload(),partner=currentRecordId,complete=progress.value==='done',previous=memberJobs.find(r=>r.id===jobId);
-      const statusChanged=complete!==Boolean(previous?.completed_at);
-      if(previous&&statusChanged&&!memberPayload&&['title','region','employment_type_code','salary_text','recruit_count','career','min_education','registered_date','close_date'].every(k=>j[k]===previous[k])){
-        const result=await db.rpc('ppp_change_job_status',{p_partner:partner,p_job:j.id,p_complete:complete});
-        if(result.error)throw result.error;
-        jobDirty=false;await readMemberJobs(j.id);return '공고 상태를 저장했습니다.';
-      }
-      const {data,error}=await db.rpc('ppp_save_job_v2',{p_partner:partner,p_member:memberPayload,p_job:j});
-      if(error)throw error;
-      if(!data?.id||!data?.job_id||!data?.registration_code)throw new Error('저장 응답을 확인하세요. 재저장 전에 공고를 조회해 주세요.');
-      currentRecordId=data.id;currentRecordKind='partner';recordMemberType='company';jobId=data.job_id;jobDirty=false;
-      if(memberPayload)editMode=false;
-      if(statusChanged){
-        try{
-          const result=await db.rpc('ppp_change_job_status',{p_partner:data.id,p_job:data.job_id,p_complete:complete});
-          if(result.error)throw result.error;
-        }catch(err){await readMemberJobs(data.job_id);return '공고 내용은 저장됐습니다. 상태 변경 결과를 다시 조회하세요. '+err.message}
-      }
-      const fetched=await readMemberJobs(data.job_id,{preserveDraft:true});
-      jobHint.textContent=data.registration_code+' · 공고 저장 완료'+(fetched?'':' · 조회 버튼으로 확인하세요.');
-      
-      return memberPayload?'회원정보 및 채용공고가 저장되었습니다.':'채용공고가 저장되었습니다.';
-    }
-
 
     const SUPABASE_URL = 'https://fafdxaifluftnertbpvr.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_RNEAVQD2wZRtZojxVU11aA_Dacmf7db';
@@ -1049,17 +745,13 @@
       pageShell.classList.remove('type-institution','type-company','type-domestic','type-foreigner');
       pageShell.classList.add(`type-${type}`);
 
-      const typeChanged=shownMemberType!==type;
-      if(typeChanged){jobSection.hidden=true;resetJobArea();shownMemberType=type;}
-      if(type!=='company')jobSection.hidden=true;
       if(type === 'institution') companySectionTitle.textContent = '기관 회원정보';
       else if(type === 'company') companySectionTitle.textContent = '기업체 대표 회원정보';
 
       if(currentRecordId){
         const newKind = (type === 'domestic' || type === 'foreigner') ? 'individual' : 'partner';
-        if(newKind !== currentRecordKind || (recordMemberType && recordMemberType!==type)) clearCurrentRecord();
+        if(newKind !== currentRecordKind) clearCurrentRecord();
       }
-      if(pppListController&&typeChanged){if(type==='company')pppListController.openEditor();else pppListController.leave();}
     }
 
     typeRadios.forEach(radio => radio.addEventListener('change', () => showPanel(radio.value)));
@@ -1113,9 +805,8 @@
     }
     function clearCurrentRecord(){
       currentRecordId = null;
-      currentRecordKind = null;recordMemberType='';
+      currentRecordKind = null;
       editMode = false;
-      resetJobArea();
     }
     function isIndividualType(type){
       return type === 'domestic' || type === 'foreigner';
@@ -1136,7 +827,6 @@
         el.checked = false;
       });
       refreshDateBlankStates();
-      jobSection.hidden=true;shownMemberType='';resetJobArea();pppListController?.leave();
     }
 
     function goPreviousScreen(){
@@ -1285,7 +975,7 @@
       const radio = document.querySelector(`input[name="memberType"][value="${radioValue}"]`);
       if(radio){ radio.checked = true; showPanel(radioValue); }
       currentRecordId = row.id;
-      currentRecordKind = 'partner';recordMemberType=radioValue;
+      currentRecordKind = 'partner';
       editMode = false;
       setValue('company_name', row.partner_name);
       setValue('company_ceo', row.representative_name);
@@ -1299,7 +989,6 @@
       setValue('company_note', row.request_note);
       setValue('company_join_date', row.join_date);
       setServices('company_service', row.field);
-      if(radioValue==='company')pppListController.openEditor();else resetJobArea();
       closeLookupModal();
       if(!options.silent) alert('회원 정보를 조회했습니다. 수정하려면 수정 버튼을 눌러 주세요.');
     }
@@ -1309,7 +998,7 @@
       const radio = document.querySelector(`input[name="memberType"][value="${radioValue}"]`);
       if(radio){ radio.checked = true; showPanel(radioValue); }
       currentRecordId = row.id;
-      currentRecordKind = 'individual';recordMemberType=radioValue;
+      currentRecordKind = 'individual';
       editMode = false;
 
       if(radioValue === 'domestic'){
@@ -1354,7 +1043,7 @@
       alert('수정 모드입니다. 내용을 수정한 뒤 저장 버튼을 눌러 주세요.');
     }
 
-    function buildPartnerPayload(selectedType){
+    async function savePartnerMembership(selectedType){
       const partnerName = valueOf('company_name');
       const representativeName = valueOf('company_ceo');
       const businessNo = valueOf('business_no');
@@ -1386,27 +1075,17 @@
         contact_email: contactEmail || null, address: address || null, request_note: requestNote || null
       };
 
-      return payload;
-    }
-    async function savePartnerMembership(selectedType){
-      if(selectedType==='company'&&jobDirty){
-        const payload=(!currentRecordId||editMode)?buildPartnerPayload(selectedType):null;
-        return saveJobWithMember(payload);
-      }
-      const payload=buildPartnerPayload(selectedType);
       if(currentRecordId){
         if(currentRecordKind !== 'partner') throw new Error('현재 조회된 회원 유형과 저장 유형이 일치하지 않습니다.');
         if(!editMode) throw new Error('조회한 회원을 수정하려면 수정 버튼을 먼저 눌러 주세요.');
         const data = await securePppRequest('update', { id:currentRecordId, payload });
         currentRecordId = data.id;
         editMode = false;
-        if(selectedType==='company')await readMemberJobs(jobId);
         return '회원 정보가 수정 저장되었습니다.';
       }
       const data = await securePppRequest('insert', { payload });
       currentRecordId = data.id;
-      currentRecordKind = 'partner';recordMemberType=selectedType;
-      if(selectedType==='company')await readMemberJobs();
+      currentRecordKind = 'partner';
       return '회원 가입 등록이 저장되었습니다.';
     }
 
@@ -1473,7 +1152,7 @@
       }
       const data = await secureIndividualRequest('insert', { payload });
       currentRecordId = data.id;
-      currentRecordKind = 'individual';recordMemberType=selectedType;
+      currentRecordKind = 'individual';
       return `${individualTypeFor(selectedType)} 회원 가입 등록이 저장되었습니다.`;
     }
 
@@ -1481,7 +1160,7 @@
       const selectedType = selectedMemberType();
       if(!selectedType){ alert('회원 유형을 선택해 주세요.'); return; }
 
-      if(jobSaving||memberSaving)return;memberSaving=true;syncJobControls();
+      saveBtn.disabled = true;
       try{
         const { data:{ user }, error:userError } = await db.auth.getUser();
         if(userError || !user) throw new Error('로그인 세션을 확인할 수 없습니다. 메인 화면에서 다시 로그인해 주세요.');
@@ -1494,7 +1173,7 @@
         console.error(err);
         alert(`저장 실패: ${err?.message || err}`);
       }finally{
-        memberSaving=false;syncJobControls();
+        saveBtn.disabled = false;
       }
     }
 
@@ -1582,139 +1261,6 @@
       return true;
     }
 
-
-    // v4: 기업체 대표 회원정보 하단에 자동 표시되는 PPP 채용공고 목록.
-    pppListController=(() => {
-      const q=id=>document.getElementById(id);
-      const overlay=q('pppJobsOverlay'),stage=q('pppJobsStage'),detail=q('pppJobDetail'),body=q('pppJobsRows');
-      const size=9, types={'10':'정규직 등','11':'정규직 등(시간제)','20':'계약직','21':'계약직(시간제)'};
-      let page=1,total=0,canEdit=false,loading=false,changing=false,seq=0,rows=[],scope='창원시',keyword='',lastFocus=null;
-      const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-      const text=v=>v===null||v===undefined||String(v).trim()===''?'—':String(v);
-      const short=v=>v?String(v).slice(5,10).replace('-','/'):'채용시까지';
-      function isVisible(){return selectedMemberType()==='company'&&!overlay.hidden;}
-      function setMsg(v){q('pppJobsMessage').textContent=v;q('pppJobsMessage').hidden=!v;}
-      function detailView(r){
-        const dl=q('pppJobDetailFields');dl.replaceChildren();
-        for(const [k,v] of [['기업명',r.company],['채용직무',r.title],['근무지역',r.region],['고용형태',types[r.employment_type_code]||r.employment_type_code],['급여',r.salary_text],['경력',r.career],['학력',r.min_education],['등록일',r.registered_date],['마감일',r.close_date||'채용시까지'],['상태',r.completed_at?'완료':r.expired?'마감':'진행중']])dl.append(el('dt',k),el('dd',text(v)));
-        lastFocus=document.activeElement;detail.hidden=false;q('pppJobDetailClose').focus();
-      }
-      function render(){
-        body.replaceChildren();
-        for(const [i,r] of rows.entries()){
-          const stripe=i%2?' ppp-alt':'',top=el('tr',undefined,'ppp-main'+stripe),sub=el('tr',undefined,'ppp-sub'+stripe);
-          function cell(v,cls='',span=1){const c=el('td',text(v),cls);c.title=text(v);if(span>1)c.rowSpan=span;return c;}
-          top.append(cell(String((page-1)*size+i+1),'',2),cell(r.company,'ppp-company',2),cell(r.title,'ppp-title'),cell(r.region),cell(types[r.employment_type_code]||r.employment_type_code),cell(r.salary_text),cell(r.registered_date?short(r.registered_date):'—'),cell(short(r.close_date)));
-          const dc=cell('','',2);dc.textContent='';dc.removeAttribute('title');const b=el('button','보기','ppp-detail-btn');b.type='button';b.onclick=()=>detailView(r);dc.append(b);top.append(dc);
-          const career=cell('경력: '+text(r.career)),education=cell('학력: '+text(r.min_education));education.colSpan=2;
-          const status=el('td',undefined,'ppp-status');status.colSpan=3;
-          const completed=Boolean(r.completed_at);
-          for(const [label,complete] of [['진행중',false],['완료',true]]){
-            const selected=complete===completed && (complete||!r.expired);
-            const btn=el('button',label,(selected?'ppp-selected':'')+(complete?' ppp-done':''));btn.type='button';
-            btn.disabled=loading||changing||!canEdit||selected||(!complete&&r.expired)||(!complete&&!completed);
-            btn.setAttribute('aria-pressed',String(selected));
-            btn.title=(!complete&&r.expired)?'마감일이 지난 공고는 재개할 수 없습니다':complete?'완료 처리: 채용정보 화면에서 제외':'진행중 복구: 채용정보 화면에 다시 표시';
-            btn.onclick=()=>change(r,complete);status.append(btn);
-          }
-          if(r.expired&&!completed){const m=el('span',' 마감');m.style.color='#91392b';status.append(m);}
-          sub.append(career,education,status);body.append(top,sub);
-        }
-        const pages=Math.max(1,Math.ceil(total/size));
-        q('pppJobsRange').textContent=total?((page-1)*size+1)+'–'+Math.min(page*size,total)+' / '+total.toLocaleString('ko-KR')+'건':'0 / 0건';
-        q('pppJobsPage').textContent=page+' / '+pages;
-        q('pppJobsPrev').disabled=loading||changing||page<=1;
-        q('pppJobsNext').disabled=loading||changing||page>=pages;
-        q('pppJobsAccess').textContent=canEdit?'상태 변경 가능':'조회 전용';
-      }
-      async function session(){
-        const result=await db.auth.getSession();if(result.error||!result.data?.session?.access_token)throw new Error('메인 화면에서 로그인한 후 다시 조회해 주세요.');
-      }
-      async function read(next=1){
-        if(!isVisible())return;
-        const token=++seq;loading=true;page=next;rows=[];total=0;canEdit=false;render();setMsg('조회 중…');
-        try{
-          await session();
-          const {data,error}=await db.rpc('ppp_job_management_page_v1',{p_page:next,p_scope:scope,p_keyword:keyword});
-          if(token!==seq||!isVisible())return;
-          if(error)throw error;
-          if(!data||data.page!==next||typeof data.can_edit!=='boolean'||!Number.isSafeInteger(data.total)||data.total<0||!Array.isArray(data.rows)||data.rows.length>size)throw new Error('DB 응답을 확인해 주세요.');
-          const last=Math.max(1,Math.ceil(data.total/size));if(next>last){return read(last);}
-          rows=data.rows;total=data.total;canEdit=data.can_edit;loading=false;render();setMsg(total?'':'조건에 맞는 PPP 기업 공고가 없습니다.');
-        }catch(err){if(token!==seq||!isVisible())return;loading=false;rows=[];total=0;canEdit=false;render();setMsg('조회 실패: '+text(err?.message));}
-      }
-      async function change(r,complete){
-        if(changing||loading||!canEdit||!isVisible())return;
-        if(!window.confirm(complete?'이 공고를 완료 처리하시겠습니까? 채용정보 화면에는 표시되지 않으며 관리 이력은 유지됩니다.':'이 공고를 다시 진행중으로 변경하시겠습니까?'))return;
-        changing=true;render();q('pppJobsNotice').textContent='상태 저장 중…';
-        try{
-          await session();
-          const {error}=await db.rpc('ppp_change_job_status',{p_partner:r.partner_id,p_job:r.id,p_complete:complete});
-          if(error)throw error;
-          q('pppJobsNotice').textContent=complete?'완료 저장 · 채용정보에서 제외':'진행중 저장 · 채용정보에 표시';
-          if(isVisible())await read(page);
-        }catch(err){q('pppJobsNotice').textContent='저장 실패 · 재조회 필요';alert(text(err?.message));if(isVisible())await read(page);}
-        finally{changing=false;if(isVisible())render();}
-      }
-      function apply(){scope=q('pppJobsScope').value;keyword=q('pppJobsKeyword').value.trim();q('pppJobsScopeLabel').textContent=scope;return read(1);}
-      function closeDetail(){detail.hidden=true;if(lastFocus?.isConnected)lastFocus.focus();}
-      function leave(){seq++;overlay.hidden=false;overlay.removeAttribute('data-visible');detail.hidden=true;rows=[];total=0;canEdit=false;loading=false;scope='창원시';keyword='';q('pppJobsScope').value=scope;q('pppJobsKeyword').value='';q('pppJobsScopeLabel').textContent=scope;body.replaceChildren();setMsg('기업체 대표 선택 후 공고를 조회합니다.');}
-      function enter(){if(selectedMemberType()!=='company')return;jobSection.hidden=true;overlay.hidden=false;overlay.setAttribute('data-visible','true');detail.hidden=true;return apply();}
-      function openEditor(){
-        if(changing||jobSaving||memberSaving||selectedMemberType()!=='company')return;
-        seq++;overlay.hidden=true;detail.hidden=true;jobSection.hidden=false;
-        if(currentRecordId&&!jobDirty)readMemberJobs();
-      }
-      function returnList(){
-        if(jobSaving||memberSaving)return;
-        if(jobDirty&&!window.confirm('작성 중인 채용공고를 저장하지 않고 목록으로 이동하시겠습니까?'))return;
-        if(jobDirty){resetJobFields();}
-        enter();
-      }
-      q('pppJobsOpen').onclick=()=>{if(selectedMemberType()!=='company'){alert('기업체 대표 회원 유형을 선택해 주세요.');return;}returnList();};
-      q('pppJobsClose').onclick=openEditor;q('companyJobBack').onclick=returnList;
-      q('pppJobDetailClose').onclick=closeDetail;
-      q('pppJobsSearch').onclick=()=>{if(!changing)apply();};
-      q('pppJobsKeyword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!changing)apply();}});
-      q('pppJobsScope').onchange=()=>{if(!changing)apply();};
-      q('pppJobsReset').onclick=()=>{if(changing)return;q('pppJobsScope').value='창원시';q('pppJobsKeyword').value='';apply();};
-      q('pppJobsPrev').onclick=()=>{if(!loading&&!changing&&page>1)read(page-1);};
-      q('pppJobsNext').onclick=()=>{if(!loading&&!changing&&page<Math.ceil(total/size))read(page+1);};
-      document.addEventListener('keydown',e=>{
-        if(!isVisible()||detail.hidden)return;
-        if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeDetail();return;}
-        if(e.key==='Tab'){
-          const list=[...detail.querySelectorAll('button:not(:disabled)')].filter(n=>n.getClientRects().length);
-          if(list.length===1){e.preventDefault();list[0].focus();}
-        }
-      },true);
-      db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){leave();setMsg('로그인 후 공고를 조회할 수 있습니다.');}});
-      return {enter,leave,openEditor};
-    })();
-
-
-    for(const name of jobNames)jobInput(name).addEventListener('input',()=>{jobDirty=true;});
-    jobPicker.addEventListener('change',()=>{
-      const next=jobPicker.value;
-      if(jobDirty&&!window.confirm('저장하지 않은 공고 입력을 취소하시겠습니까?')){jobPicker.value=jobId||'';return;}
-      fillJob(memberJobs.find(j=>j.id===next)||null);
-      if(!next)jobHint.textContent='신규 채용공고를 입력하세요.';
-    });
-    jobNew.addEventListener('click',()=>{
-      if(jobDirty&&!window.confirm('저장하지 않은 공고 입력을 취소하시겠습니까?'))return;
-      resetJobFields();jobInput('ppp_job_registered').value=koreaToday();updateDateBlankState(jobInput('ppp_job_registered'));
-      grid.parentElement.scrollTop=0;jobHint.textContent='신규 공고 입력 모드';jobInput('ppp_job_title').focus();
-    });
-    jobRefresh.addEventListener('click',()=>{if(jobDirty&&!window.confirm('저장하지 않은 공고 입력을 취소하고 다시 조회하시겠습니까?'))return;readMemberJobs(jobId);});
-    jobSave.addEventListener('click',async()=>{
-      if(jobSaving||memberSaving)return;jobSaving=true;syncJobControls();
-      try{
-        const {data:{user},error}=await db.auth.getUser();if(error||!user)throw new Error('메인 화면에서 다시 로그인해 주세요.');
-        const payload=(!currentRecordId||editMode)?buildPartnerPayload('company'):null;
-        alert(await saveJobWithMember(payload));
-      }catch(err){alert('공고 저장 실패: '+(err?.message||err));}
-      finally{jobSaving=false;syncJobControls();}
-    });
     backBtn.addEventListener('click', goPreviousScreen);
     registerBtn.addEventListener('click', startNewRegistration);
     lookupBtn.addEventListener('click', openLookupModal);
@@ -1729,8 +1275,6 @@
     lookupCeo.addEventListener('keydown', e => { if(e.key === 'Enter') searchMemberships(); });
     lookupModal.addEventListener('click', e => { if(e.target === lookupModal) closeLookupModal(); });
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && lookupModal.classList.contains('open')) closeLookupModal(); });
-
-    membershipForm.addEventListener('submit',e=>e.preventDefault());
 
     // 최초 화면은 날짜를 포함한 모든 입력값을 빈칸으로 시작한다.
     clearAllEntryFields();
