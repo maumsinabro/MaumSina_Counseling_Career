@@ -54,26 +54,38 @@ th,td,td button{padding:2px}tr,.ppp-main{break-inside:avoid}.ppp-main{break-afte
 footer{padding-top:10px;font-size:13px;break-inside:avoid}.divider{margin-top:10px}
 *{print-color-adjust:exact}
 }
+#heading{font-size:15px;font-weight:700}
+.toolbar button,.divider button,.divider b{font-size:13px;padding:5px 11px;line-height:19px}
+.divider{justify-content:space-between}
+#pppJobsScope{width:136px}
+#posting .pair{flex-wrap:wrap}#posting .pair label{font-size:13px}
+.ppp-status label{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;margin:1px 4px;cursor:pointer}
+#posting .ppp-status input[type=radio],.ppp-status input[type=radio]{width:14px;min-width:14px;height:14px;padding:0;margin:0;accent-color:#153e74;flex:none}
+#posting .pair select{min-width:68px}#posting #manual{min-width:55px}
+#city{margin-top:4px}#filesCount,#attach small,#stored button{display:block;margin:5px auto;overflow-wrap:anywhere;max-width:100%}
+#files{width:100%}#pending{overflow-wrap:anywhere}#pending button{margin:3px}
+#posting #pppJobsClose{font-size:13px}
+@media print{.toolbar button,.divider button{display:none}#posting .ppp-status label{font-size:10px}}
 </style>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script></head><body><main><section class="ppp-jobs-stage" id="pppJobsStage">
-      <div class="ppp-jobs-head"><h2 id="pppJobsTitle">PPP Partner 우수회원 기업 채용 공고 <span id="pppJobsScopeLabel" class="ppp-jobs-scope">창원시</span></h2><nav style="margin:0"><a href="index.html">메인 화면</a></nav></div>
+      <div class="ppp-jobs-head"><h2 id="pppJobsTitle">PPP Partner 우수회원 기업 채용 공고</h2></div>
 <div class="toolbar"><span id="heading" role="status">신규 공고</span><button id="clear">초기화</button><button id="cancel">취소</button><button type="submit" id="save" form="posting" disabled>공고저장</button></div>
 <form id="posting"><table aria-label="채용공고 등록 및 수정"><colgroup><col style="width:5%"><col style="width:13%"><col style="width:22%"><col style="width:14%"><col style="width:11%"><col style="width:13%"><col style="width:8%"><col style="width:8%"><col style="width:6%"></colgroup>
         <thead><tr><th>No.</th><th>기업명</th><th>채용직무</th><th>근무지역</th><th>고용형태</th><th>급여</th><th>등록일</th><th>마감일</th><th>상세</th></tr></thead><tbody><tr class="ppp-main">
-<td rowspan="2" id="num">신규</td><td rowspan="2"><button type="button" id="pppJobsClose" disabled>기업 선택</button></td>
+<td rowspan="2" id="num">신규</td><td rowspan="2"><select id="pppJobsClose" aria-label="기업 선택" disabled required><option value="">기업 선택</option></select></td>
 <td><textarea rows="2" name="title" placeholder="채용직무" aria-label="채용직무" required maxlength="200"></textarea></td>
-<td><input name="region" placeholder="경남 창원시" aria-label="근무지역" required maxlength="100"></td>
+<td><select id="province" required aria-label="근무지역"><option value="">지역 선택</option><option>부산</option><option>경남</option></select><select id="city" required hidden disabled aria-label="경남 시·군"><option value="">시·군 선택</option></select></td>
 <td><select name="employment_type_code" required aria-label="고용형태"></select></td>
 <td><input name="salary_text" placeholder="급여" aria-label="급여" required maxlength="100"></td>
 <td><input type="date" name="registered_date" required aria-label="등록일"></td>
 <td><input type="date" name="close_date" title="빈칸은 채용시까지" aria-label="마감일"></td>
-<td rowspan="2"><button class="ppp-detail-btn" type="button" id="peek">보기</button></td></tr>
+<td rowspan="2"><button class="ppp-detail-btn" type="button" id="peek" title="상세 및 첨부파일">보기</button><small id="filesCount"></small></td></tr>
 <tr class="ppp-sub"><td><div class="pair"><label for="career">경력</label><input name="career" id="career" required maxlength="100" placeholder="관계없음"></div></td>
 <td colspan="2"><div class="pair"><label for="edu">학력</label><input name="min_education" id="edu" required maxlength="100" placeholder="학력무관"></div></td>
-<td colspan="3" class="ppp-status"><div class="pair"><label for="count">인원</label><select id="count"><option value="1">1명</option><option value="2">2명</option><option value="custom">직접입력</option></select><input type="number" id="manual" min="1" max="100000" required hidden disabled aria-label="채용인원 직접입력"><button type="button" id="ongoing">진행중</button><button type="button" id="done">완료</button></div></td></tr></tbody></table></form>
+<td colspan="3" class="ppp-status"><div class="pair"><label for="count">인원</label><select id="count"><option value="1">1명</option><option value="2">2명</option><option value="custom">직접입력</option></select><input type="number" id="manual" min="1" max="100000" required hidden disabled aria-label="채용인원 직접입력"><label><input type="radio" id="ongoing" name="status" checked> 진행중</label><label><input type="radio" id="done" name="status"> 완료</label></div></td></tr></tbody></table></form>
 <div id="warning" role="status"></div>
-<div class="divider"><b>공고목록</b><i></i><button id="filter" aria-expanded="false">조회</button></div>
+<div class="divider"><b>공고목록</b><button id="filter" aria-expanded="false">조회</button></div>
       <div class="ppp-jobs-filters" id="pppJobsFilters" hidden>
-        <label for="pppJobsScope">지역</label><select id="pppJobsScope"><option>창원시</option><option>부산·경남 전체</option><option>경남 전체</option><option>부산</option></select>
+        <label for="pppJobsScope">지역</label><select id="pppJobsScope"><option>부산·경남 전체</option><option>창원시</option><option>경남 전체</option><option>부산</option></select>
         <label for="pppJobsKeyword">검색</label><input id="pppJobsKeyword" type="search" maxlength="100" placeholder="기업명 또는 채용직무">
         <button type="button" id="pppJobsSearch" class="ppp-primary">검색</button><button type="button" id="pppJobsReset">초기화</button>
         <span id="pppJobsAccess" style="margin-left:auto;color:#536a81;font-size:13px"></span>
@@ -81,13 +93,9 @@ footer{padding-top:10px;font-size:13px;break-inside:avoid}.divider{margin-top:10
       <div class="ppp-jobs-tablebox"><table aria-label="PPP 우수회원 기업 채용공고"><colgroup><col style="width:5%"><col style="width:13%"><col style="width:22%"><col style="width:14%"><col style="width:11%"><col style="width:13%"><col style="width:8%"><col style="width:8%"><col style="width:6%"></colgroup>
         <thead><tr><th>No.</th><th>기업명</th><th>채용직무</th><th>근무지역</th><th>고용형태</th><th>급여</th><th>등록일</th><th>마감일</th><th>상세</th></tr></thead><tbody id="pppJobsRows"><tr class="ppp-placeholder"><td colspan="9">로그인 및 연결 확인 중</td></tr></tbody>
       </table><div id="pppJobsMessage" role="status" hidden>조회 중…</div></div>
-      <div class="ppp-jobs-pager"><span id="pppJobsRange">—</span><div class="ppp-jobs-pages"><button type="button" id="pppJobsPrev" disabled>이전</button><span id="pppJobsPage">—</span><button type="button" id="pppJobsNext" disabled>다음</button></div><span id="pppJobsNotice" role="status">완료 공고는 채용정보 화면에서 제외</span></div>
+      <div class="ppp-jobs-pager"><span id="pppJobsRange">—</span><div class="ppp-jobs-pages"><button type="button" id="pppJobsPrev" disabled>이전</button><span id="pppJobsPage">—</span><button type="button" id="pppJobsNext" disabled>다음</button></div><span id="pppJobsNotice" role="status"></span></div>
 </section><footer><span>마음:시나브로심리상담연구소</span></footer></main>
-<dialog id="info"><h2>채용공고 상세정보</h2><dl id="pppJobDetailFields"></dl><div class="actions"><button onclick="this.closest('dialog').close()">닫기</button><button id="edit" class="ppp-primary">공고 수정</button></div></dialog>
-<dialog id="panel"><h2>기업체 회원 선택</h2>
-<form id="find"><h3>기업체 회원 조회</h3><div class="bar"><input id="company" required placeholder="등록된 기업명" aria-label="기업명" maxlength="150"><button>기업 검색</button></div>
-<div class="bar"><select id="partners" aria-label="기업체 선택"><option value="">기업을 검색해 주세요</option></select></div></form>
-<p id="lookupMsg" role="status"></p><div class="actions"><button onclick="panel.close()">닫기</button><button id="choose" class="ppp-primary">선택</button></div></dialog>
+<dialog id="info"><h2>채용공고 상세정보</h2><dl id="pppJobDetailFields"></dl><h3>첨부파일</h3><div id="stored"></div><div id="attach" hidden><input type="file" id="files" multiple aria-label="첨부파일 선택" accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.hwp,.hwpx"><small>파일당 10MB 이하 · PDF, JPG, PNG, DOCX, XLSX, HWP, HWPX<br>선택 후 닫고 상단의 공고저장을 누르세요.</small><div id="pending"></div></div><div class="actions"><button onclick="this.closest('dialog').close()">닫기</button><button id="edit" class="ppp-primary">공고 수정</button></div></dialog>
 <script>
 'use strict';
     const SUPABASE_URL = 'https://fafdxaifluftnertbpvr.supabase.co';
@@ -101,40 +109,10 @@ footer{padding-top:10px;font-size:13px;break-inside:avoid}.divider{margin-top:10
       }
     });
 
-    async function secureRequest(functionName, action, params = {}){
-      const { data: sessionData, error: sessionError } = await db.auth.getSession();
-      const session = sessionData?.session;
-      if(sessionError || !session?.access_token){
-        throw new Error('로그인 세션을 확인할 수 없습니다. 메인 화면에서 다시 로그인해 주세요.');
-      }
-
-      const { data, error } = await db.functions.invoke(functionName, {
-        body: { action, ...params }
-      });
-
-      if(error){
-        let message = error.message || '보안 서버 호출에 실패했습니다.';
-        try{
-          const context = error.context;
-          if(context && typeof context.json === 'function'){
-            const body = await context.json();
-            if(body?.error) message = body.error;
-          }
-        }catch(_){ }
-        throw new Error(message);
-      }
-
-      if(!data?.ok){
-        throw new Error(data?.error || '보안 처리에 실패했습니다.');
-      }
-      return data.data;
-    }
-
-    const securePppRequest = (action, params = {}) => secureRequest('secure-ppp-partner', action, params);
       const q=id=>document.getElementById(id);
       const overlay=q('pppJobsOverlay'),stage=q('pppJobsStage'),detail=q('pppJobDetail'),body=q('pppJobsRows');
       const size=9, types={'10':'정규직 등','11':'정규직 등(시간제)','20':'계약직','21':'계약직(시간제)'};
-      let page=1,total=0,canEdit=false,loading=false,changing=false,seq=0,rows=[],scope='창원시',keyword='',lastFocus=null;
+      let page=1,total=0,canEdit=false,loading=false,changing=false,seq=0,rows=[],scope='부산·경남 전체',keyword='',lastFocus=null;
       const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
       const text=v=>v===null||v===undefined||String(v).trim()===''?'—':String(v);
       const short=v=>v?String(v).slice(5,10).replace('-','/'):'채용시까지';
@@ -143,10 +121,10 @@ const isVisible=()=>true;
       function detailView(r,preview=false){
         const dl=q('pppJobDetailFields');dl.replaceChildren();
         for(const [k,v] of [['기업명',r.company],['채용직무',r.title],['근무지역',r.region],['고용형태',types[r.employment_type_code]||r.employment_type_code],['급여',r.salary_text],['채용인원',r.recruit_count?r.recruit_count+'명':'—'],['경력',r.career],['학력',r.min_education],['등록일',r.registered_date],['마감일',r.close_date||'채용시까지'],['상태',r.completed_at?'완료':r.expired?'마감':'진행중']])dl.append(el('dt',k),el('dd',text(v)));
-        q('edit').hidden=!canEdit||preview;q('edit').onclick=()=>{q('info').close();openPanel(r)};q('info').showModal();
+        q('edit').hidden=!canEdit||preview;q('edit').onclick=()=>{q('info').close();openPanel(r)};attachments(r,preview);q('info').showModal();
       }
       function render(){
-        body.replaceChildren();q('pppJobsClose').disabled=!canEdit||changing||loading;
+        body.replaceChildren();q('pppJobsClose').disabled=!canEdit||changing||loading;q('save').disabled=busy||!active||!canEdit||changing||loading;
         for(const [i,r] of rows.entries()){
           const stripe=i%2?' ppp-alt':'',top=el('tr',undefined,'ppp-main'+stripe),sub=el('tr',undefined,'ppp-sub'+stripe);
           function cell(v,cls='',span=1){const c=el('td',text(v),cls);c.title=text(v);if(span>1)c.rowSpan=span;return c;}
@@ -156,12 +134,10 @@ const isVisible=()=>true;
           const status=el('td',undefined,'ppp-status');status.colSpan=3;
           const completed=Boolean(r.completed_at);
           for(const [label,complete] of [['진행중',false],['완료',true]]){
-            const selected=complete===completed && (complete||!r.expired);
-            const btn=el('button',label,(selected?'ppp-selected':'')+(complete?' ppp-done':''));btn.type='button';
-            btn.disabled=loading||changing||!canEdit||selected||(!complete&&r.expired)||(!complete&&!completed);
-            btn.setAttribute('aria-pressed',String(selected));
-            btn.title=(!complete&&r.expired)?'마감일이 지난 공고는 재개할 수 없습니다':complete?'완료 처리: 채용정보 화면에서 제외':'진행중 복구: 채용정보 화면에 다시 표시';
-            btn.onclick=()=>change(r,complete);status.append(btn);
+            const wrap=el('label'),btn=el('input');btn.type='radio';btn.name='status-'+r.id;
+            btn.checked=complete===completed;btn.disabled=loading||changing||busy||!canEdit||(!complete&&r.expired);
+            btn.onchange=()=>{if(btn.checked){render();change(r,complete)}};
+            wrap.append(btn,' '+label);status.append(wrap);
           }
           if(r.expired&&!completed){const m=el('span',' 마감');m.style.color='#91392b';status.append(m);}
           sub.append(career,education,status);Array.from(top.cells).forEach((c,k)=>c.dataset.label=['번호','기업명','채용직무','근무지역','고용형태','급여','등록일','마감일','상세'][k]);r.displayNo=(page-1)*size+i+1;
@@ -193,83 +169,138 @@ const isVisible=()=>true;
       }
       async function change(r,complete){
         if(changing||loading||!canEdit||!isVisible())return;
-        if(busy||active?.id===r.id&&dirty){alert('상단의 변경사항을 먼저 저장하거나 취소하세요.');return}if(!window.confirm(complete?'이 공고를 완료 처리하시겠습니까? 채용정보 화면에는 표시되지 않으며 관리 이력은 유지됩니다.':'이 공고를 다시 진행중으로 변경하시겠습니까?'))return;
+        if(busy||active?.id===r.id&&dirty){alert('상단의 변경사항을 먼저 저장하거나 취소하세요.');return}if(!window.confirm(complete?'이 공고를 완료 처리하시겠습니까?.':'이 공고를 다시 진행중으로 변경하시겠습니까?'))return;
         changing=true;render();q('pppJobsNotice').textContent='상태 저장 중…';
         try{
           await session();
           const {error}=await db.rpc('ppp_change_job_status',{p_partner:r.partner_id,p_job:r.id,p_complete:complete});
           if(error)throw error;
           if(active?.id===r.id){active.completed_at=complete?new Date().toISOString():null;setStatus(complete)}
-          q('pppJobsNotice').textContent=complete?'완료 저장 · 채용정보에서 제외':'진행중 저장 · 채용정보에 표시';
+          q('pppJobsNotice').textContent=complete?'완료 저장':'진행중 저장';
           if(isVisible())await read(page);
         }catch(err){q('pppJobsNotice').textContent='저장 실패 · 재조회 필요';alert(text(err?.message));if(isVisible())await read(page);}
         finally{changing=false;if(isVisible())render();}
       }
-      function apply(){scope=q('pppJobsScope').value;keyword=q('pppJobsKeyword').value.trim();q('pppJobsScopeLabel').textContent=scope;return read(1);}
+      function apply(){scope=q('pppJobsScope').value;keyword=q('pppJobsKeyword').value.trim();return read(1);}
       q('pppJobsSearch').onclick=()=>{if(!changing)apply();};
       q('pppJobsKeyword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!changing)apply();}});
       q('pppJobsScope').onchange=()=>{if(!changing)apply();};
-      q('pppJobsReset').onclick=()=>{if(changing)return;q('pppJobsScope').value='창원시';q('pppJobsKeyword').value='';apply();};
+      q('pppJobsReset').onclick=()=>{if(changing)return;q('pppJobsScope').value='부산·경남 전체';q('pppJobsKeyword').value='';apply();};
       q('pppJobsPrev').onclick=()=>{if(!loading&&!changing&&page>1)read(page-1);};
       q('pppJobsNext').onclick=()=>{if(!loading&&!changing&&page<Math.ceil(total/size))read(page+1);};
-const panel=q('panel'),partners=q('partners'),form=q('posting'),fields=form.elements;
-let active=null,busy=false,dirty=false,complete=false,ticket=0;
+const form=q('posting'),fields=form.elements,companies=q('pppJobsClose'),province=q('province'),city=q('city');
+let active=null,busy=false,dirty=false,complete=false,ticket=0,queued=[],areaTouched=false,fileToken=0;
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 for(const [k,v] of Object.entries(types))fields.employment_type_code.add(new Option(v,k));
+for(const x of '거제시 김해시 밀양시 사천시 양산시 진주시 창원시 통영시 거창군 고성군 남해군 산청군 의령군 창녕군 하동군 함안군 함양군 합천군'.split(' '))city.add(new Option(x,x));
 Array.from(form.querySelector('.ppp-main').cells).forEach((td,i)=>td.dataset.label=form.querySelectorAll('th')[i].textContent);
+function area(){
+ city.hidden=city.disabled=province.value!=='경남';
+ if(city.disabled)city.value='';
+}
+province.onchange=city.onchange=()=>{areaTouched=true;dirty=true;area()};
 const allow=()=>!dirty||confirm('저장하지 않은 변경사항을 취소할까요?');
 function countMode(){q('manual').hidden=q('manual').disabled=q('count').value!=='custom'}
 q('count').onchange=()=>{countMode();if(!q('manual').disabled)q('manual').focus()};
 function setStatus(done){
- complete=done;
- for(const id of ['ongoing','done']){
- const selected=(id==='done')===done;
- q(id).classList.toggle('ppp-selected',selected);q(id).setAttribute('aria-pressed',String(selected))
- }
+ complete=done;q('ongoing').checked=!done;q('done').checked=done;
 }
-q('ongoing').onclick=()=>{setStatus(false);dirty=true};
-q('done').onclick=()=>{setStatus(true);dirty=true};
-form.oninput=()=>dirty=true;
+q('ongoing').onchange=()=>setStatus(false);q('done').onchange=()=>setStatus(true);
+form.oninput=e=>{if(e.target!==companies)dirty=true};
 function fill(r){
- active=r;form.reset();dirty=false;q('warning').textContent='';
+ active=r;form.reset();dirty=false;queued=[];areaTouched=false;
+ q('warning').textContent='';q('filesCount').textContent='';
  q('num').textContent=r?.displayNo||'신규';
  q('heading').textContent=r?.id?'공고 수정 · '+r.company:'신규 공고';
- q('pppJobsClose').textContent=r?.company||'기업 선택';
- for(const name of ['title','region','salary_text','employment_type_code','career','min_education','registered_date','close_date'])
+ if(r&&!Array.from(companies.options).some(o=>o.value===r.partner_id))companies.add(new Option(r.company,r.partner_id));
+ companies.value=r?.partner_id||'';
+ for(const name of ['title','salary_text','employment_type_code','career','min_education','registered_date','close_date'])
  fields[name].value=r?.[name]??({registered_date:today(),employment_type_code:'10'}[name]||'');
+ const region=r?.region||'';
+ province.value=region.startsWith('부산')?'부산':region?'경남':'';
+ city.value=region.split(/\s+/)[1]||'';area();
  fields.registered_date.max=today();
  q('count').value=r?.recruit_count>2?'custom':String(r?.recruit_count||1);
  countMode();q('manual').value=r?.recruit_count||'';
- setStatus(!!r?.completed_at);
- q('save').disabled=!r?.partner_id||!canEdit;
+ setStatus(!!r?.completed_at);q('ongoing').disabled=!!r?.completed_at&&!!r?.expired;q('save').disabled=!r?.partner_id||!canEdit;
 }
+async function companyOptions(){
+ try{
+ await session();
+ const {data,error}=await db.rpc('ppp_company_options_v1');
+ if(error)throw error;
+ const prev=active?.partner_id||'';
+ companies.replaceChildren(new Option('기업 선택',''));
+ const sorted=[...data].sort((a,b)=>a.partner_name.localeCompare(b.partner_name,'ko-KR')||a.id.localeCompare(b.id));
+ sorted.forEach((p,i)=>{
+ const duplicate=[sorted[i-1],sorted[i+1]].some(x=>x?.partner_name===p.partner_name);
+ const option=new Option(p.partner_name+(duplicate?' · '+(p.industry||'')+' '+p.id.slice(0,6):''),p.id);
+ option.dataset.company=p.partner_name;companies.add(option)
+ });
+ companies.value=prev;
+ }catch(e){q('warning').textContent='기업 목록 조회 실패 · '+e.message}
+}
+companies.onchange=()=>{
+ const opt=companies.selectedOptions[0];
+ if(active&&!allow()){companies.value=active?.partner_id||'';return}
+ if(!active&&opt.value){active={partner_id:opt.value,company:opt.dataset.company||opt.text};q('save').disabled=!canEdit;return}
+ fill(opt.value?{company:opt.dataset.company||opt.text,partner_id:opt.value}:null)
+};
 q('filter').onclick=()=>{const f=q('pppJobsFilters');f.hidden=!f.hidden;q('filter').setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)q('pppJobsKeyword').focus()};
 q('clear').onclick=()=>{if(!busy&&allow())fill(null)};
 q('cancel').onclick=()=>{if(!busy&&allow())fill(active?.id?active:null)};
-q('pppJobsClose').onclick=()=>{
- if(busy||!canEdit||!allow())return;
- q('company').value='';partners.replaceChildren(new Option('기업을 검색해 주세요',''));q('lookupMsg').textContent='';panel.showModal()
+const storeFiles=()=>db.storage.from('ppp-job-files');
+function filename(key){
+ const encoded=key.split('_')[1]?.split('.')[0];
+ if(!encoded)return key;
+ return new TextDecoder().decode(new Uint8Array(encoded.match(/../g).map(x=>parseInt(x,16))));
+}
+function pending(){
+ q('pending').replaceChildren();
+ q('filesCount').textContent=queued.length?'대기 '+queued.length+'건':'';
+ queued.forEach((file,i)=>{
+ const row=el('div',file.name+' '),remove=el('button','빼기');remove.type='button';
+ remove.onclick=()=>{queued.splice(i,1);pending()};row.append(remove);q('pending').append(row)
+ })
+}
+q('files').onchange=()=>{
+ for(const file of q('files').files){
+ if(!/\.(pdf|jpg|jpeg|png|docx|xlsx|hwp|hwpx)$/i.test(file.name)||file.size>10485760||!file.size||new TextEncoder().encode(file.name).length>240){alert(file.name+' · 형식, 크기 또는 파일명 길이를 확인하세요.');continue}
+ queued.push(file);dirty=true
+ }
+ q('files').value='';pending()
 };
-q('company').oninput=()=>{ticket++;partners.replaceChildren(new Option('검색 후 기업 선택',''))};
-q('find').onsubmit=async e=>{
- e.preventDefault();const token=++ticket;
- partners.replaceChildren(new Option('기업 선택',''));q('lookupMsg').textContent='';
- const company=q('company').value.trim();if(!company)return;
+async function attachments(r,preview){
+ const target=q('stored'),id=r.id,token=++fileToken;
+ q('attach').hidden=!preview||!canEdit;
+ q('files').value='';pending();target.textContent=id?'첨부 조회 중…':'';
+ if(!id)return;
  try{
-  const matches=await securePppRequest('search',{company,ceo:''});
-  if(token!==ticket)return;
-  for(const p of matches)if(p.partner_type==='기업체'&&p.active!==false){
-   const opt=new Option(p.partner_name+' · '+(p.industry||'업종 미등록')+' · '+p.id.slice(0,8),p.id);
-   opt.dataset.company=p.partner_name;partners.add(opt)
-  }
-  if(partners.length===1)q('lookupMsg').textContent='일치하는 기업체 회원이 없습니다.';
-  if(partners.length===2)partners.selectedIndex=1;
- }catch(e){if(token===ticket)q('lookupMsg').textContent=e.message}
-};
-q('choose').onclick=()=>{
- if(!partners.value){q('lookupMsg').textContent='기업체 회원을 선택하세요.';return}
- fill({company:partners.selectedOptions[0].dataset.company,partner_id:partners.value});panel.close();fields.title.focus()
-};
+ const all=[];
+ for(;;){
+ const {data,error}=await storeFiles().list(id,{limit:100,offset:all.length});
+ if(token!==fileToken)return;if(error)throw error;
+ all.push(...data);if(data.length<100)break
+ }
+ target.textContent=all.length?'':'등록된 첨부파일이 없습니다.';
+ for(const f of all){
+ const button=el('button',filename(f.name));button.type='button';
+ button.onclick=async()=>{
+ try{const {data,error}=await storeFiles().download(id+'/'+f.name);if(error)throw error;
+ const link=el('a');link.href=URL.createObjectURL(data);link.download=filename(f.name);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ }catch(err){alert(err.message)}
+ };target.append(button)
+ }
+ }catch(e){if(token===fileToken)target.textContent='첨부 조회 실패 · '+e.message}
+}
+async function uploadFiles(id){
+ while(queued.length){
+ const file=queued[0],suffix=file.name.split('.').pop().toLowerCase();
+ const code=Array.from(new TextEncoder().encode(file.name),x=>x.toString(16).padStart(2,'0')).join('');
+ const {error}=await storeFiles().upload(id+'/'+crypto.randomUUID()+'_'+code+'.'+suffix,new Blob([file],{type:'application/octet-stream'}),{contentType:'application/octet-stream',upsert:false});
+ if(error)throw error;queued.shift();pending()
+ }
+}
 async function full(r){
  const {data,error}=await db.rpc('ppp_member_jobs',{p_partner:r.partner_id});
  if(error)throw error;
@@ -287,6 +318,8 @@ function openPanel(r){
 }
 function payload(){
  const j=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+ delete j.status;
+ j.region=(!areaTouched&&active?.region)?active.region:province.value==='경남'?'경남 '+city.value:province.value;
  j.id=active?.id||null;j.close_date=j.close_date||null;
  j.recruit_count=Number(q('manual').disabled?q('count').value:q('manual').value);return j
 }
@@ -294,7 +327,7 @@ q('peek').onclick=()=>detailView({...payload(),company:active?.company,completed
 form.onsubmit=async e=>{
  e.preventDefault();if(!active?.partner_id||busy||!canEdit||changing)return;
  const j=payload(),target=active.partner_id;
- if(!/^(부산|경남|경상남도)[^ ]* [^ ]+/.test(j.region)){q('warning').textContent='근무지역에 부산 또는 경남과 시·군·구를 입력하세요.';return}
+ if(j.region!=='부산'&&!/^(부산|경남|경상남도)[^ ]* [^ ]+/.test(j.region)){q('warning').textContent='부산 또는 경남 시·군을 선택하세요.';return}
  if(j.close_date&&(j.close_date<j.registered_date||(!j.id&&j.close_date<today()))){q('warning').textContent='마감일을 확인하세요.';return}
  busy=true;form.inert=true;q('save').disabled=true;
  let persisted=false;
@@ -311,14 +344,17 @@ form.onsubmit=async e=>{
    if(error)throw error;
    active.completed_at=complete?new Date().toISOString():null;
   }
-  dirty=false;await read(j.id?page:1);
+  if(queued.length){
+    try{await uploadFiles(id)}catch(err){dirty=true;await read(1);q('warning').textContent='공고는 유지됩니다. 남은 파일 '+queued.length+'건 업로드 실패 · 공고저장으로 재시도하세요. '+err.message;return}
+  }
+  dirty=false;await read(1);
   if(!active)return;
   active.displayNo=rows.find(x=>x.id===id)?.displayNo||'—';fill(active);
   q('heading').textContent='저장 완료 · '+active.company;
  }catch(err){q('warning').textContent=(persisted?'공고 내용은 저장되었습니다. 상태를 확인하세요. ':'')+err.message;if(persisted)await read(1)}
- finally{form.inert=false;busy=false;q('save').disabled=!canEdit||!active}
+ finally{form.inert=false;busy=false;render()}
 };
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
-db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){ticket++;seq++;panel.close();q('info').close();rows=[];total=0;canEdit=false;fill(null);render();setMsg('메인 화면에서 로그인하세요.')}});
-fill(null);apply();
+db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){ticket++;seq++;companies.replaceChildren(new Option('기업 선택',''));q('info').close();rows=[];total=0;canEdit=false;fill(null);render();setMsg('메인 화면에서 로그인하세요.')}});
+fill(null);apply();companyOptions();
 </script></body></html>
