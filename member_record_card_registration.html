@@ -507,7 +507,49 @@
     @media print{.page{transform:none!important}#companyJobRegistration .job-actions,#companyJobRegistration .job-history,#companyJobRegistration .job-hint{display:none!important}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
-</head>
+<style>@media screen{
+ html,body{height:auto;overflow:visible;font-size:14px}
+ #pageShell{position:relative;inset:auto;width:min(984px,100%);height:auto;min-height:0;max-height:none;margin:0 auto;padding:0 clamp(14px,2vw,28px) 26px;overflow:visible}
+ .top-actions{position:sticky;top:0;right:auto;z-index:12;background:white;padding:10px 0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;border-bottom:1px solid #dce3e7}
+ .top-actions .action-btn{font-size:14px;min-width:74px;min-height:34px;padding:6px 11px}
+ #pageShell .doc-header{padding-top:12px;margin-bottom:12px}
+ .brand,.subtitle{font-size:12px}h1{font-size:24px;margin:5px auto}
+ #pageShell .type-box{gap:14px 24px;min-height:44px;flex-wrap:wrap}
+ .type-box strong,.type-box label,.service-box label{font-size:14px}
+ #pageShell .section-title{font-size:16px;margin:16px 0 7px}
+ #pageShell .form-panel td{font-size:14px;padding:5px 8px}
+ #pageShell .form-panel :is(input:not([type=checkbox],[type=radio]),select,textarea){font-size:14px;min-height:33px;scroll-margin-top:90px}
+ #pageShell .form-panel textarea{min-height:56px}
+ #pageShell .form-panel .label{width:16%!important}
+ #pageShell .page-footer{position:static;margin-top:24px;font-size:14px;padding-top:18px}
+ #companyJobRegistration .job-head{margin:18px 0 8px;flex-wrap:wrap}
+ #companyJobRegistration #companyJobTitle{margin:0;white-space:normal}
+ #companyJobRegistration .job-actions{flex-wrap:wrap}
+ #companyJobRegistration .job-action,#companyJobHint.job-hint{font-size:13px;padding:6px 9px}
+ #pageShell #jobGrid{max-height:none;overflow:auto}
+ #jobGrid table{min-width:865px}
+ #pageShell #jobGrid :is(td,th){font-size:14px;padding:4px}
+ #pageShell #companyJobRegistration #jobGrid :is(input,select){font-size:13px;min-height:32px;padding:3px}
+ #pageShell #jobGrid small,#pageShell #jobGrid button{font-size:12px;margin:2px}
+ #pppJobsStage{overflow:auto}
+ #pppJobsStage table{min-width:950px}
+}
+@media screen and (max-width:800px){
+ .top-actions{position:static;display:grid;grid-template-columns:repeat(4,1fr)}
+ .top-actions .action-btn{min-width:0;padding:6px 2px;font-size:14px;white-space:normal}
+ #pageShell .form-panel>table,#pageShell .form-panel>table>tbody{display:block;width:100%}
+ #pageShell .form-panel>table>tbody>tr{display:grid;grid-template-columns:minmax(100px,29%) minmax(0,1fr);width:100%!important}
+ #pageShell .form-panel>table>tbody>tr>td{display:flex;align-items:center;width:100%!important;min-width:0;padding:6px;font-size:14px}
+ #pageShell .form-panel>table>tbody>tr>td.label{justify-content:center;width:100%!important}
+ #pageShell .type-box{gap:12px;justify-content:center}
+ #pageShell .type-box strong{width:100%;text-align:center}
+ #pageShell .type-box label{font-size:14px}
+ #pageShell .brand{text-align:center}
+ #pageShell .service-box{flex-wrap:wrap}
+ #companyJobRegistration .job-action{font-size:13px;padding:8px 5px}
+ #jobGrid tr>*:first-child{position:sticky;left:0;background:#eef2f6;z-index:2}
+}
+</style></head>
 <body>
   <main class="page type-company" id="pageShell">
     <div class="top-actions">
@@ -1673,16 +1715,6 @@
       }catch(err){alert('공고 저장 실패: '+(err?.message||err));}
       finally{jobSaving=false;syncJobControls();}
     });
-    function fitMemberPage(){
-      const width=pageShell.offsetWidth,height=pageShell.offsetHeight;
-      if(!width||!height)return;
-      const scale=Math.min(1,Math.max(.05,(window.innerWidth-12)/width),Math.max(.05,(window.innerHeight-12)/height));
-      pageShell.style.transform='translate(-50%,-50%) scale('+scale+')';
-    }
-    window.addEventListener('resize',fitMemberPage);
-    window.addEventListener('load',fitMemberPage);
-    fitMemberPage();
-
     backBtn.addEventListener('click', goPreviousScreen);
     registerBtn.addEventListener('click', startNewRegistration);
     lookupBtn.addEventListener('click', openLookupModal);
