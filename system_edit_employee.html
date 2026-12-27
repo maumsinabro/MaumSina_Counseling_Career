@@ -13,7 +13,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:"Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
-html.auth-pending body{visibility:hidden}
+html.auth-pending body{display:none!important}
 button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}
 .page-wrap{min-height:100vh;padding:18px 0 30px;display:flex;justify-content:center;align-items:flex-start}
 .a4-page{position:relative;width:210mm;min-height:297mm;max-width:calc(100vw - 24px);background:var(--paper);box-shadow:0 10px 30px rgba(15,23,42,.14);padding:10mm 9mm 8mm}
@@ -82,7 +82,7 @@ button.main-button,button.btn{zoom:0.8}
     <div class="field"><label for="email">이메일 주소</label><input id="email" type="email" maxlength="254" placeholder="example@gmail.com" disabled></div>
     <div class="field"><label for="permission">권한 *</label><select id="permission" class="required" disabled><option value="관리자">관리자</option><option value="사용자">사용자</option><option value="조회자">조회자</option></select></div>
     <div class="field"><label for="active">사용상태 *</label><div class="switch-box"><input id="active" type="checkbox" checked disabled><span id="activeText" class="switch-text on">ON · 접속허용</span></div></div>
-    <div class="security-line"><strong>접속 보안 기준:</strong> 이메일의 존재 여부가 아니라 <b>사용상태</b>가 최우선입니다. <b>ON</b>이면 로그인/업무 접근을 허용하고, <b>OFF</b>이면 DB RLS 권한이 즉시 차단되며 다음 로그인도 거부됩니다. Auth User ID(UUID)는 화면에 표시하지 않습니다.</div>
+    
   </div></form>
 </div></section>
 
@@ -138,23 +138,30 @@ function formatDbError(error){if(!error)return"알 수 없는 오류입니다.";
 function updateActiveText(){const on=$("active").checked;const el=$("activeText");el.textContent=on?"ON · 접속허용":"OFF · 접속차단";el.className="switch-text "+(on?"on":"off")}
 $("active").addEventListener("change",updateActiveText);
 
-async function verifySession(){
-  const {data:{user},error}=await sb.auth.getUser();
-  if(error||!user){window.location.replace(LOGIN_PAGE_URL);return false}
-  currentUser=user;
-  const {data:employee,error:empError}=await sb.from("employee").select("id,employee_code,position,name,email,permission,active").eq("auth_user_id",user.id).maybeSingle();
-  if(empError||!employee||employee.active!==true){
-    try{await sb.auth.signOut({scope:"local"})}catch(_e){}
-    sessionStorage.removeItem("sina_employee");
-    window.location.replace(LOGIN_PAGE_URL);
-    return false;
-  }
-  currentEmployee=employee;
-  document.documentElement.classList.remove("auth-pending");
-  applyPermissionUI();
-  return true;
+let denied=false;
+function lockPage(){
+  denied=true;
+  document.documentElement.classList.add("auth-pending");
+  currentEmployee=null;
+  pageInitialized=false;
+  allRows=[]; visibleRows=[];
+  $("tableBody").replaceChildren();
+  $("employeeForm").reset();
+  window.location.replace(LOGIN_PAGE_URL);
+  return false;
 }
-
+async function verifySession(){
+  if(denied)return false;
+  try{
+    const {data:{user},error}=await sb.auth.getUser();
+    if(error||!user||(currentUser&&user.id!==currentUser.id))return lockPage();
+    const result=await sb.from("employee").select("id,employee_code,position,name,email,permission,active").eq("auth_user_id",user.id).maybeSingle();
+    if(denied||result.error||result.data?.active!==true||result.data.permission!=="관리자")return lockPage();
+    currentUser=user;
+    currentEmployee=result.data;
+    return true;
+  }catch{return lockPage()}
+}
 function applyPermissionUI(){
   const badge=$("accessBadge");
   if(isAdmin()){badge.className="access-badge admin";badge.textContent="● 관리자 · 사용자 관리"}
@@ -185,20 +192,8 @@ function restoreSelectedRow(id){
   setMode("view");
   return true;
 }
-async function refreshCurrentEmployeeAccess(){
-  if(!currentUser?.id)return false;
-  const {data:employee,error}=await sb.from("employee").select("id,employee_code,position,name,email,permission,active").eq("auth_user_id",currentUser.id).maybeSingle();
-  if(error||!employee||employee.active!==true){
-    try{await sb.auth.signOut({scope:"local"})}catch(_e){}
-    sessionStorage.removeItem("sina_employee");
-    window.location.replace(LOGIN_PAGE_URL);
-    return false;
-  }
-  currentEmployee=employee;
-  applyPermissionUI();
-  return true;
-}
 async function loadRows(options={}){
+  if(!isAdmin()||denied)return false;
   const preserveNotice=options.preserveNotice===true;
   const preserveSelection=options.preserveSelection===true;
   const silent=options.silent===true;
@@ -227,11 +222,12 @@ async function loadRows(options={}){
   }
 }
 async function syncRowsFromServer(reason="sync"){
-  if(!pageInitialized||rowsSyncInFlight||mode!=="view")return false;
-  if(Date.now()-lastRowsSyncAt<ROW_SYNC_MIN_INTERVAL_MS)return false;
+  if(!pageInitialized||rowsSyncInFlight)return false;
+  if(reason==="poll"&&Date.now()-lastRowsSyncAt<ROW_SYNC_MIN_INTERVAL_MS)return false;
   rowsSyncInFlight=true;
   try{
-    const accessOk=await refreshCurrentEmployeeAccess();
+    const accessOk=await verifySession();
+    if(mode!=="view")return false;
     if(!accessOk)return false;
     return await loadRows({preserveNotice:true,preserveSelection:true,silent:true});
   }finally{rowsSyncInFlight=false;}
@@ -274,6 +270,8 @@ function validateAdminSafety(original,newPermission,newActive){
 }
 
 async function saveRecord(){
+  if(!isAdmin()||denied)return false;
+  if(!await verifySession())return false;
   if(!isAdmin()){showNotice("관리자만 저장할 수 있습니다.","error");return}
   if(mode!=="new"&&mode!=="edit"){showNotice("신규등록 또는 수정 버튼을 먼저 눌러 주세요.","error");return}
   const employeeCode=normalizeText($("employeeCode").value).toUpperCase(),position=normalizeText($("position").value),name=normalizeText($("employeeName").value),email=normalizeText($("email").value).toLowerCase(),permission=$("permission").value,active=$("active").checked;
@@ -328,6 +326,8 @@ async function saveRecord(){
 }
 
 async function deleteSelected(){
+  if(!isAdmin()||denied)return false;
+  if(!await verifySession())return false;
   if(!isAdmin()){showNotice("관리자만 삭제할 수 있습니다.","error");return}if(!selectedId){showNotice("삭제할 사용자를 선택해 주세요.","error");return}
   const row=selectedRow();if(!row){showNotice("삭제할 사용자 정보를 찾을 수 없습니다.","error");return}
   if(row.id===currentEmployee?.id){showNotice("현재 로그인 중인 관리자 본인은 삭제할 수 없습니다.","error");return}
@@ -343,7 +343,8 @@ function pdfEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function pdfText(id,fallback="-"){const el=$(id);const value=el?.value??el?.textContent??"";return String(value).trim()||fallback}
 function pdfSelectedText(id,fallback="-"){const el=$(id);if(!el)return fallback;if(el.tagName==="SELECT")return el.options[el.selectedIndex]?.text||fallback;return pdfText(id,fallback)}
 function koreaDateString(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const m={};parts.forEach(p=>{if(p.type!=="literal")m[p.type]=p.value});return `${m.year}-${m.month}-${m.day}`}
-function savePdf(){
+async function savePdf(){
+  if(!isAdmin()||!await verifySession())return;
   const printWindow=window.open("","_blank","width=1000,height=900");
   if(!printWindow){alert("PDF 변환 창을 열 수 없습니다. 브라우저 팝업 차단을 허용해 주세요.");return}
 
@@ -393,7 +394,7 @@ body{margin:0!important;padding:0!important;background-color:#fff!important;back
 <section class="sec"><div class="sec-title">사용자 정보 입력</div><div class="sec-body"><table class="form3">
 <tr><td><div class="field-lab">사용자코드 *</div><div class="box">${pdfEsc(pdfText("employeeCode"))}</div></td><td><div class="field-lab">직위 *</div><div class="box">${pdfEsc(pdfText("position"))}</div></td><td><div class="field-lab">이름 *</div><div class="box">${pdfEsc(pdfText("employeeName"))}</div></td></tr>
 <tr><td><div class="field-lab">이메일 주소</div><div class="box">${pdfEsc(pdfText("email","미등록"))}</div></td><td><div class="field-lab">권한 *</div><div class="box">${pdfEsc(pdfSelectedText("permission"))}</div></td><td><div class="field-lab">사용상태 *</div><div class="box ${isOn?"state-on":"state-off"}">${isOn?"ON · 접속허용":"OFF · 접속차단"}</div></td></tr>
-</table><div class="security"><b>접속 보안 기준:</b> 이메일의 존재 여부가 아니라 <b>사용상태</b>가 최우선입니다. ON이면 로그인/업무 접근을 허용하고, OFF이면 DB RLS 권한이 즉시 차단되며 다음 로그인도 거부됩니다. Auth User ID(UUID)는 화면에 표시하지 않습니다.</div></div></section>
+</table></div></section>
 <section class="sec"><div class="sec-title">2. 사용자등록현황</div><div class="sec-body"><table class="list"><colgroup>${"<col>".repeat(9)}</colgroup><thead><tr><th>NO</th><th>사용자코드</th><th>직위</th><th>이름</th><th>이메일</th><th>메일등록</th><th>권한</th><th>Auth 연결</th><th>상태</th></tr></thead><tbody>${rowHtml}</tbody><tfoot><tr><td colspan="4">합계</td><td colspan="5">${pdfEsc(total)}건 · ON ${pdfEsc(active)}명 · OFF ${pdfEsc(inactive)}명 · 관리자 ${pdfEsc(admin)}명</td></tr></tfoot></table><div class="list-meta"><span>총 ${pdfEsc(total)}건 · 접속허용 ${pdfEsc(active)}명</span><span>※ OFF 사용자는 Auth 계정이 남아 있어도 RLS 및 로그인 검증에서 접속이 차단됩니다.</span></div></div></section>
 </main><footer class="footer"><div class="footer-rights">이 문서의 저작권은 마음:시나브로심리상담연구소에 있습니다.</div><div class="footer-rule"></div><div class="footer-company">마음:시나브로심리상담연구소</div></footer></body></html>`;
 
@@ -402,25 +403,26 @@ body{margin:0!important;padding:0!important;background-color:#fff!important;back
   if(printWindow.document.readyState==="complete")setTimeout(run,160);else printWindow.addEventListener("load",()=>setTimeout(run,160),{once:true});
 }
 function goBack(){if(window.history.length>1)window.history.back();else window.location.href=MAIN_PAGE_URL}
-sb.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")window.location.replace(LOGIN_PAGE_URL)});
+sb.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"||(currentUser&&session?.user&&session.user.id!==currentUser.id))lockPage();
+});
+window.addEventListener("pagehide",()=>document.documentElement.classList.add("auth-pending"));
 async function initializePage(){
   try{
     const ok=await verifySession();if(!ok)return;
     clearForm();setMode("view");
     await loadRows();
     applyPermissionUI();setMode("view");
+    if(denied||!isAdmin())return;
     pageInitialized=true;
-    if(!isAdmin())$("guideText").textContent=`${currentEmployee?.permission||"조회자"} 권한은 사용자 등록 화면에서 조회만 할 수 있습니다.`;
-  }catch(error){
     document.documentElement.classList.remove("auth-pending");
-    showNotice("화면 초기화 오류: "+formatDbError(error),"error");
-  }
+  }catch{lockPage()}
 }
 window.addEventListener("load",initializePage);
 
 // 브라우저 뒤로가기/BFCache 복원 시 화면에 남아 있던 오래된 ON/OFF 값을 사용하지 않는다.
 window.addEventListener("pageshow",event=>{
-  if(pageInitialized)syncRowsFromServer(event.persisted?"bfcache":"pageshow");
+  if(event.persisted)window.location.reload();
 });
 // 다른 탭 또는 다른 업무화면에서 상태가 변경된 뒤 이 탭으로 돌아오면 즉시 최신 DB 값을 다시 읽는다.
 document.addEventListener("visibilitychange",()=>{
