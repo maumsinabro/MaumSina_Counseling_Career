@@ -2415,6 +2415,22 @@
 }
 </style>
 
+<style>
+#sinaAppView.jobs-only .nav,
+#sinaAppView.jobs-only .brand,
+#sinaAppView.jobs-only .topbar,
+#sinaAppView.jobs-only .split-dashboard > :not(.work24-pane){display:none!important}
+#sinaAppView.jobs-only .main{grid-template-rows:minmax(0,1fr)}
+#sinaAppView.jobs-only .split-dashboard{grid-template-columns:minmax(0,1fr)}
+#sinaAppView.jobs-only .layout{min-width:0;grid-template-columns:minmax(0,1fr)}
+#sinaAppView.jobs-only .sidebar{display:contents}
+#sinaAppView.jobs-only .sina-user-box{position:absolute;right:22px;top:8px;display:flex;align-items:center;gap:14px;height:42px;width:auto;padding:0;margin:0;background:none;border:none;z-index:2}
+#sinaAppView.jobs-only .sina-user-info{color:#334d69;padding:0;margin:0;white-space:nowrap}
+#sinaAppView.jobs-only #sinaUsageTime{color:#334d69;font-size:13px}
+#sinaAppView.jobs-only .sina-mfa-actions{width:84px}
+#sinaAppView.jobs-only #sinaLogoutBtn{background:#12345a;color:white;height:29px;margin:0;cursor:pointer}
+#sinaAppView.jobs-only .w24-head{padding-right:255px}
+</style>
 </head>
 <body>
 
@@ -2562,8 +2578,6 @@
 #sinaMfaDialog::backdrop{background:#142a47b8}
 #sinaMfaDialog form{display:grid;gap:12px}
 #sinaMfaDialog h2{font-size:20px;margin:0;color:#082759}
-#sinaMfaQr{max-width:176px;max-height:176px;display:block;margin:auto}
-#sinaMfaQr[hidden]{display:none}
 #sinaMfaCode{border:1px solid #8eb2cf;border-radius:6px;padding:10px;font-size:20px;text-align:center;letter-spacing:5px;width:100%;box-sizing:border-box}
 #sinaMfaStatus{font-size:14px;line-height:1.5;margin:0;min-height:42px}
 .sina-mfa-modal-actions{display:flex;gap:8px}
@@ -2574,7 +2588,6 @@
   <form id="sinaMfaForm">
     <h2 id="sinaMfaTitle">2단계 인증 (MFA)</h2>
     <p id="sinaMfaStatus" role="status" aria-live="polite"></p>
-    <img id="sinaMfaQr" alt="본인 휴대전화 인증 앱 등록용 QR" referrerpolicy="no-referrer" hidden>
     <label for="sinaMfaCode">인증번호 6자리</label>
     <input id="sinaMfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
     <div class="sina-mfa-modal-actions"><button type="button" id="sinaMfaCancel">취소</button><button type="submit" id="sinaMfaConfirm">인증 확인</button></div>
@@ -2679,10 +2692,9 @@
 
     <div class="sina-user-box">
       <div class="sina-user-info" id="sinaUserInfo">
-        <strong>사용자 확인 중</strong><br>
         <span id="sinaUsageTime">사용시간 : 00:00:00</span>
       </div>
-      <div class="sina-mfa-actions"><button type="button" class="sina-logout-btn" id="sinaMfaOpen">MFA 등록</button><button type="button" class="sina-logout-btn" id="sinaLogoutBtn">로그아웃</button></div>
+      <div class="sina-mfa-actions"><button type="button" class="sina-logout-btn" id="sinaLogoutBtn">로그아웃</button></div>
     </div>
   </aside>
 
@@ -3310,6 +3322,7 @@
   tbody tr:nth-child(even) td{background:#fafbfc}
   .pdf-foot{margin-top:2.5mm;font-size:7.5pt;color:#7a8493;text-align:right}
 </style>
+
 </head>
 <body>
   <div class="pdf-head">
@@ -4488,43 +4501,28 @@
   const MOUSE_ACTIVITY_THROTTLE_MS = 1000;
 
   let isAuthenticatedInApp = false;
-  // MFA rollout: enroll first, enforce the challenge for enrolled employees.
-  // Enrollment data is ephemeral; no QR, secret, OTP, factor ID or token is logged or stored separately.
   const mfaDialog = document.getElementById("sinaMfaDialog");
   const mfaStatus = document.getElementById("sinaMfaStatus");
-  const mfaImage = document.getElementById("sinaMfaQr");
   const mfaCode = document.getElementById("sinaMfaCode");
   const mfaForm = document.getElementById("sinaMfaForm");
   const mfaConfirm = document.getElementById("sinaMfaConfirm");
   const mfaCancel = document.getElementById("sinaMfaCancel");
-  const mfaOpen = document.getElementById("sinaMfaOpen");
   let mfaPending = null;
   let mfaBusy = false;
   function resetMfaUi() {
     mfaCode.value = "";
-    mfaImage.removeAttribute("src");
-    mfaImage.hidden = true;
     mfaStatus.textContent = "";
     mfaConfirm.disabled = false;
     mfaCancel.disabled = false;
     mfaBusy = false;
   }
-  async function requestMfaCode(factorId, mode, qr) {
+  async function requestMfaCode(factorId) {
     if (mfaPending) throw new Error("이미 인증 절차가 진행 중입니다.");
     resetMfaUi();
-    if (mode === "enroll") {
-      if (typeof qr !== "string" || !/^data:image\/(svg\+xml|png);/i.test(qr)) {
-        throw new Error("인증 QR을 표시할 수 없습니다. Supabase MFA 설정을 확인해 주세요.");
-      }
-      mfaImage.src = qr;
-      mfaImage.hidden = false;
-    }
-    mfaStatus.textContent = mode === "enroll"
-      ? "휴대전화 인증 앱으로 QR을 스캔한 뒤 6자리 인증번호를 입력하세요."
-      : "등록한 인증 앱의 6자리 인증번호를 입력하세요.";
+    mfaStatus.textContent = "등록한 인증 앱의 6자리 인증번호를 입력하세요.";
     mfaDialog.showModal();
     mfaCode.focus();
-    return new Promise((resolve,reject) => { mfaPending={factorId,mode,resolve,reject}; });
+    return new Promise((resolve,reject) => { mfaPending={factorId,resolve,reject}; });
   }
   function endMfa(ok) {
     const pending = mfaPending;
@@ -4578,44 +4576,12 @@
     if(assurance.currentLevel==="aal1"&&assurance.nextLevel==="aal2"){
       const factor=await verifiedTotpFactor();
       if(!factor)throw new Error("등록된 인증기를 확인할 수 없습니다. 관리자에게 문의해 주세요.");
-      await requestMfaCode(factor.id,"challenge");
+      await requestMfaCode(factor.id);
     }
     const {data:{session},error}=await client.auth.getSession();
     if(error||!session?.access_token)throw new Error("로그인 세션이 만료되었습니다.");
     return session;
   }
-  mfaOpen.addEventListener("click",async()=>{
-    if(!isAuthenticatedInApp||mfaBusy||mfaPending)return;
-    mfaOpen.disabled=true;
-    let freshFactorId=null,verified=false;
-    try {
-      const assurance=await getMfaAssurance();
-      if(assurance.currentLevel==="aal2"){showMessage(loginMessage,"2단계 인증이 확인되었습니다.","success");return;}
-      if(assurance.nextLevel==="aal2"){
-        const factor=await verifiedTotpFactor();
-        if(!factor)throw new Error("등록한 인증기를 확인할 수 없습니다.");
-        await requestMfaCode(factor.id,"challenge");
-      } else {
-        const {data,error}=await client.auth.mfa.enroll({factorType:"totp",friendlyName:"PC-ARC"});
-        if(error||!data?.id||!data.totp?.qr_code)throw new Error("인증기 등록을 시작할 수 없습니다. Supabase MFA 설정을 확인해 주세요.");
-        freshFactorId=data.id;
-        await requestMfaCode(freshFactorId,"enroll",data.totp.qr_code);
-        verified=true;
-      }
-      const {data:{session},error}=await client.auth.getSession();
-      if(error||!session?.access_token)throw new Error("인증 세션을 확인할 수 없습니다.");
-      currentAccessToken=session.access_token;
-      mfaOpen.textContent="MFA 확인";
-      showMessage(loginMessage,"2단계 인증이 완료되었습니다.","success");
-    }catch(err){
-      // Only the factor created in this action is eligible for cleanup. Never remove a verified factor.
-      if(freshFactorId&&!verified){
-        try{const {data:factors,error}=await client.auth.mfa.listFactors();const factor=(factors?.all||[]).find(f=>f.id===freshFactorId);if(!error&&factor?.status==="unverified")await client.auth.mfa.unenroll({factorId:freshFactorId});}catch{}
-      }
-      showMessage(loginMessage,err?.message||"2단계 인증을 처리하지 못했습니다.");
-    }finally{mfaOpen.disabled=false;}
-  });
-
   let idleLogoutTimer = null;
   let lastActivityAt = 0;
   let lastMouseActivityAt = 0;
@@ -4863,20 +4829,11 @@
     sessionStorage.setItem("sina_employee", JSON.stringify(employee));
 
     if (userInfo) {
-      // DB 문자열을 HTML로 해석하지 않고 순수 텍스트로만 출력한다.
-      // 이름/직책 등에 HTML 또는 script 문자열이 들어 있어도 실행되지 않는다.
-      const strongEl = document.createElement("strong");
-      const displayName = employee.name || "-";
-      const displayPosition = employee.position ? ` ${employee.position}` : "";
-      strongEl.textContent =
-        `${displayName}${displayPosition} · ${employee.permission || "-"} · ${employee.employee_code || "-"}`;
-
-      const brEl = document.createElement("br");
       const usageEl = document.createElement("span");
       usageEl.id = "sinaUsageTime";
       usageEl.textContent = "사용시간 : 00:00:00";
 
-      userInfo.replaceChildren(strongEl, brEl, usageEl);
+      userInfo.replaceChildren(usageEl);
     }
 
     // 사용자 정보 DOM 갱신 후 사용시간 DOM 참조 재연결
@@ -4884,6 +4841,8 @@
 
     loginLayer.classList.remove("is-visible");
     loginLayer.classList.add("is-hidden");
+    const jobsOnly = employee.permission !== "관리자";
+    appView.classList.toggle("jobs-only", jobsOnly);
     appView.classList.add("is-authenticated");
 
     // 시스템 설정의 '사용자등록' 하위메뉴는 관리자에게만 표시.
@@ -4895,6 +4854,7 @@
     startUsageTimeCounter();
     startOrResetIdleTimer();
 
+    if (jobsOnly) return;
     // 로그인 완료 후에만 RLS가 적용된 DB를 읽어 오늘 요약과 PPP Partner를 각각 갱신한다.
     loadCounselDashboardSummary().catch(error => {
       console.error("오늘 요약 DB 계산 실패:", error);
@@ -6107,7 +6067,7 @@ dialog.addEventListener("cancel",e=>{e.preventDefault();close()});
 window.addEventListener("message",e=>{
  if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open||!active())return;
  if(e.data?.type==="pcarc-job-close")close();
- if(e.data?.type==="pcarc-job-member"){close();document.getElementById("memberRecordCardMenu")?.click()}
+ if(!app.classList.contains("jobs-only") && e.data?.type==="pcarc-job-member"){close();document.getElementById("memberRecordCardMenu")?.click()}
 });
 new MutationObserver(()=>{if(!active()&&dialog.open)close();else returnToJob()}).observe(app,{attributes:true,attributeFilter:["class"]});
 returnToJob();
